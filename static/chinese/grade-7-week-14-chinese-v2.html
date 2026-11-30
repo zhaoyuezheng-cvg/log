@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14周语文培优题 · 全卷精解（题面＋答案＋三层解析＋校对批注）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2ECE1; --paper:#FBF7EF; --paper-2:#F6F0E5;
+  --ink:#1D1A15; --ink-2:#453F36; --muted:#8B8172;
+  --line:#DCD2C1; --line-2:#C9BCA5;
+  --accent:#B0382B; --accent-soft:#F2DCD6;
+  --indigo:#2B4459; --gold:#A2834A;
+  --ok:#4A6B3F;
+  --shadow:0 1px 2px rgba(60,45,25,.06),0 12px 34px -18px rgba(60,45,25,.28);
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+html[data-theme="dark"]{
+  --bg:#12100D; --paper:#1B1813; --paper-2:#221E18;
+  --ink:#F2EADC; --ink-2:#C6BCAA; --muted:#8F8574;
+  --line:#332D25; --line-2:#473F33;
+  --accent:#E4745B; --accent-soft:#3A211B;
+  --indigo:#8FB2CC; --gold:#CBA76A;
+  --ok:#8FB47E;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -22px rgba(0,0,0,.8);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:104px}
+body{
+  margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans);
+  font-size:16px; line-height:1.95; -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(ellipse at 12% -10%, color-mix(in srgb,var(--gold) 12%, transparent) 0%, transparent 55%),
+    radial-gradient(ellipse at 92% 8%, color-mix(in srgb,var(--accent) 9%, transparent) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  background-attachment:fixed,fixed,fixed;
+}
+body.hide-trans .yi{display:none}
+
+/* ============ TOP BAR ============ */
+.topbar{
+  position:sticky; top:0; z-index:60;
+  background:color-mix(in srgb,var(--paper) 92%, transparent);
+  backdrop-filter:blur(14px) saturate(1.2);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{max-width:1420px;margin:0 auto;padding:12px 26px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:12px;flex:1 1 auto;min-width:230px}
+.brand .seal{
+  font-family:var(--serif);font-weight:900;font-size:13px;letter-spacing:.22em;
+  color:#fff;background:var(--accent);padding:6px 11px 5px;border-radius:3px;
+  writing-mode:vertical-rl;line-height:1.1;text-orientation:upright;
+  box-shadow:0 4px 12px -6px var(--accent);
+}
+.brand h1{font-family:var(--serif);font-size:20px;font-weight:900;margin:0;letter-spacing:.04em}
+.brand h1 small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.28em;
+  color:var(--muted);font-weight:400;text-transform:uppercase;margin-top:2px}
+.progress-wrap{flex:0 1 260px;min-width:200px}
+.p-label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;
+  letter-spacing:.12em;color:var(--muted);margin-bottom:5px}
+.p-label b{color:var(--accent);font-size:13px}
+.p-track{height:5px;background:var(--line);border-radius:99px;overflow:hidden}
+.p-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--gold));
+  border-radius:99px;transition:width .5s cubic-bezier(.22,1,.36,1)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+  font-family:var(--sans);font-size:12.5px;font-weight:500;letter-spacing:.04em;
+  padding:8px 14px;border-radius:2px;border:1px solid var(--line-2);
+  background:transparent;color:var(--ink-2);cursor:pointer;
+  transition:all .22s ease;white-space:nowrap
+}
+.btn:hover{border-color:var(--accent);color:var(--accent);letter-spacing:.09em;transform:translateY(-1px)}
+.btn.solid{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.solid:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* ============ LAYOUT ============ */
+.shell{max-width:1420px;margin:0 auto;padding:0 26px 120px;display:grid;
+  grid-template-columns:236px minmax(0,1fr);gap:56px}
+.toc{position:sticky;top:104px;align-self:start;padding:34px 0 40px;max-height:calc(100vh - 120px);overflow-y:auto}
+.toc::-webkit-scrollbar{width:3px}
+.toc::-webkit-scrollbar-thumb{background:var(--line-2)}
+.toc-h{font-family:var(--mono);font-size:10px;letter-spacing:.32em;color:var(--muted);
+  text-transform:uppercase;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.toc a{display:flex;gap:11px;align-items:baseline;padding:7px 12px 7px 0;text-decoration:none;
+  color:var(--ink-2);font-size:13.5px;line-height:1.5;border-left:2px solid transparent;
+  padding-left:13px;transition:all .25s ease}
+.toc a i{font-family:var(--mono);font-style:normal;font-size:10.5px;color:var(--muted);letter-spacing:.08em}
+.toc a:hover{color:var(--accent);border-left-color:var(--line-2)}
+.toc a.active{color:var(--accent);border-left-color:var(--accent);font-weight:500;transform:translateX(2px)}
+.toc a.active i{color:var(--accent)}
+
+/* ============ HERO ============ */
+.hero{padding:60px 0 20px;position:relative}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.42em;color:var(--accent);
+  text-transform:uppercase;margin-bottom:20px}
+.hero h2{font-family:var(--serif);font-weight:900;font-size:clamp(38px,6vw,76px);
+  line-height:1.02;letter-spacing:-.015em;margin:0 0 8px}
+.hero h2 em{font-style:normal;color:var(--accent);position:relative}
+.hero h2 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.16em;
+  background:color-mix(in srgb,var(--gold) 45%,transparent);z-index:-1}
+.hero .sub{font-family:var(--serif);font-size:19px;color:var(--ink-2);max-width:62ch;margin:18px 0 0;line-height:1.9}
+.hero-meta{display:flex;gap:0;flex-wrap:wrap;margin:38px 0 0;border-top:1px solid var(--line)}
+.hero-meta div{flex:1 1 150px;padding:18px 22px 16px 0;border-right:1px solid var(--line)}
+.hero-meta div:last-child{border-right:0}
+.hero-meta span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+  color:var(--muted);text-transform:uppercase}
+.hero-meta strong{font-family:var(--serif);font-size:24px;font-weight:700;display:block;margin-top:5px}
+
+.notice{
+  margin:34px 0 0;padding:20px 24px;border-left:3px solid var(--accent);
+  background:var(--accent-soft);border-radius:0 3px 3px 0;font-size:14px;line-height:1.9;color:var(--ink-2)
+}
+.notice b{color:var(--accent)}
+.notice .lg{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;
+  background:var(--accent);color:#fff;padding:3px 9px;border-radius:2px;margin-right:9px;
+  vertical-align:2px;text-transform:uppercase}
+
+/* ============ SECTION ============ */
+.sec{margin-top:78px}
+.sec-head{display:flex;align-items:flex-end;gap:18px;border-bottom:2px solid var(--ink);
+  padding-bottom:14px;margin-bottom:6px}
+.sec-head .no{font-family:var(--serif);font-size:52px;font-weight:900;line-height:.82;
+  color:var(--accent);letter-spacing:-.04em}
+.sec-head h3{font-family:var(--serif);font-size:26px;font-weight:700;margin:0;letter-spacing:.05em}
+.sec-head .en{font-family:var(--mono);font-size:10px;letter-spacing:.28em;color:var(--muted);
+  text-transform:uppercase;margin-left:auto;padding-bottom:4px}
+
+/* ============ QUESTION CARD ============ */
+.q{
+  position:relative;margin:30px 0;background:var(--paper);border:1px solid var(--line);
+  border-radius:4px;padding:32px 34px 28px;box-shadow:var(--shadow);
+  transition:border-color .3s ease,transform .3s ease
+}
+.q::before{content:"";position:absolute;left:-1px;top:26px;bottom:26px;width:3px;
+  background:linear-gradient(var(--accent),var(--gold));border-radius:0 3px 3px 0;opacity:.55}
+.q:hover{border-color:var(--line-2)}
+.q-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.q-num{font-family:var(--serif);font-size:38px;font-weight:900;line-height:1;color:var(--ink);
+  letter-spacing:-.03em;opacity:.16;margin-left:-4px}
+.q-tag{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--indigo);border:1px solid color-mix(in srgb,var(--indigo) 35%,transparent);
+  padding:4px 10px;border-radius:2px}
+.q-type{font-size:12px;color:var(--muted);letter-spacing:.1em}
+.master{margin-left:auto;display:flex;align-items:center;gap:8px;cursor:pointer;
+  font-size:12px;letter-spacing:.12em;color:var(--muted);user-select:none;
+  border:1px solid var(--line);padding:6px 12px;border-radius:2px;transition:all .25s}
+.master:hover{border-color:var(--ok);color:var(--ok)}
+.master input{appearance:none;width:14px;height:14px;border:1.5px solid var(--line-2);
+  border-radius:2px;cursor:pointer;position:relative;transition:all .2s}
+.master input:checked{background:var(--ok);border-color:var(--ok)}
+.master input:checked::after{content:"✓";position:absolute;inset:0;color:#fff;font-size:11px;
+  line-height:11px;text-align:center;font-weight:700}
+.master:has(input:checked){border-color:var(--ok);color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+
+.stem{font-family:var(--serif);font-size:17.5px;line-height:2.15;color:var(--ink)}
+.stem p{margin:0 0 12px}
+.stem .idx{color:var(--accent);font-family:var(--mono);font-size:13px;letter-spacing:.05em;margin-right:6px}
+.opts{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:9px}
+.opts li{display:flex;gap:13px;font-family:var(--serif);font-size:16.5px;line-height:1.95;
+  padding:9px 15px;background:var(--paper-2);border-radius:3px;border:1px solid transparent;
+  transition:all .22s}
+.opts li:hover{border-color:var(--line-2)}
+.opts li b{color:var(--accent);font-family:var(--mono);font-size:13px;flex:0 0 18px;padding-top:3px}
+
+.mat{border:1px solid var(--line);border-radius:3px;padding:20px 24px;margin:16px 0;
+  background:var(--paper-2)}
+.mat h5{margin:0 0 10px;font-family:var(--mono);font-size:11px;letter-spacing:.22em;
+  color:var(--accent);text-transform:uppercase;font-weight:500}
+.mat p{margin:0 0 10px;font-family:var(--serif);font-size:15.5px;line-height:2.05;color:var(--ink-2);text-indent:2em}
+.mat p:last-child{margin-bottom:0}
+.mat .src{display:block;text-align:right;font-family:var(--mono);font-size:10.5px;
+  color:var(--muted);letter-spacing:.12em;margin-top:12px;text-indent:0}
+
+.fig{margin:22px auto;text-align:center;max-width:520px}
+.fig svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:3px;
+  background:var(--paper-2);box-shadow:var(--shadow)}
+.fig figcaption{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--muted);
+  margin-top:11px;line-height:1.8}
+
+/* ============ ANSWER ============ */
+.ans-btn{
+  margin-top:22px;width:100%;display:flex;align-items:center;justify-content:center;gap:12px;
+  padding:13px;border:1px dashed var(--line-2);background:transparent;color:var(--ink-2);
+  font-family:var(--sans);font-size:13px;letter-spacing:.18em;cursor:pointer;border-radius:3px;
+  transition:all .28s ease
+}
+.ans-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);letter-spacing:.24em}
+.ans-btn .chev{transition:transform .35s cubic-bezier(.22,1,.36,1);font-size:11px}
+.ans-btn[aria-expanded="true"]{border-style:solid;border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.ans-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.ans{display:none;margin-top:20px;border-top:1px solid var(--line);padding-top:22px}
+.ans.open{display:block;animation:slideDown .45s cubic-bezier(.22,1,.36,1)}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+
+.arow{display:grid;grid-template-columns:118px minmax(0,1fr);gap:20px;padding:15px 0;
+  border-bottom:1px dotted var(--line)}
+.arow:last-child{border-bottom:0}
+.atag{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--paper);background:var(--indigo);padding:5px 9px;border-radius:2px;height:fit-content;
+  text-align:center;white-space:nowrap;font-weight:500}
+.arow.k .atag{background:var(--gold)}
+.arow.s .atag{background:var(--accent)}
+.arow.y .atag{background:var(--muted)}
+.arow.w .atag{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.abody{font-family:var(--serif);font-size:15.5px;line-height:2.05;color:var(--ink-2)}
+.abody strong{color:var(--ink);font-weight:700}
+.abody .hl{color:var(--accent);font-weight:600}
+.abody .kao{font-family:var(--sans);font-size:13px;letter-spacing:.08em;color:var(--indigo);
+  border-left:2px solid var(--indigo);padding-left:11px;display:block;margin-bottom:8px;line-height:1.85}
+.abody ol,.abody ul{margin:8px 0 8px;padding-left:22px}
+.abody li{margin-bottom:6px}
+.abody .step{counter-reset:st;list-style:none;padding-left:0}
+.abody .step li{counter-increment:st;position:relative;padding-left:32px;margin-bottom:11px}
+.abody .step li::before{content:counter(st);position:absolute;left:0;top:2px;width:21px;height:21px;
+  border-radius:50%;background:var(--accent);color:#fff;font-family:var(--mono);font-size:11px;
+  line-height:21px;text-align:center}
+.abody .big{font-family:var(--serif);font-size:22px;color:var(--accent);font-weight:700;
+  letter-spacing:.06em;display:block;margin:4px 0 10px}
+
+/* tables */
+table{width:100%;border-collapse:collapse;margin:14px 0;font-family:var(--serif);font-size:14.5px}
+th,td{border:1px solid var(--line);padding:11px 13px;text-align:left;line-height:1.85;vertical-align:top}
+th{background:var(--paper-2);font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--muted);font-weight:500}
+td.c{text-align:center;font-family:var(--serif);font-size:19px;color:var(--accent);font-weight:700;
+  white-space:nowrap;letter-spacing:.14em}
+
+/* ============ 原文/译文 对照 ============ */
+.par-wrap{border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:20px 0;background:var(--paper-2)}
+.par-bar{display:flex;align-items:center;gap:12px;padding:13px 18px;background:var(--paper);
+  border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;
+  color:var(--muted);text-transform:uppercase}
+.par-bar b{color:var(--accent)}
+.row{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.zh,.yi{padding:16px 20px;font-family:var(--serif);font-size:15.5px;line-height:2.1}
+.zh{border-right:1px solid var(--line);color:var(--ink);background:var(--paper)}
+.yi{color:var(--ink-2);font-size:15px}
+body.hide-trans .zh{border-right:0}
+.row .num{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--muted);
+  display:block;margin-bottom:5px}
+
+/* ============ 字词放大核对 ============ */
+.char-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:14px;margin:24px 0}
+.char-card{border:1px solid var(--line);border-radius:3px;padding:18px 18px 15px;background:var(--paper);
+  transition:all .28s ease;position:relative;overflow:hidden}
+.char-card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:var(--shadow)}
+.char-card .big{font-family:var(--serif);font-size:52px;font-weight:900;line-height:1;color:var(--ink);
+  letter-spacing:.02em;display:block}
+.char-card .big em{font-style:normal;color:var(--accent)}
+.char-card .py{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--accent);margin:9px 0 8px}
+.char-card .ex{font-family:var(--serif);font-size:13px;line-height:1.85;color:var(--ink-2)}
+.char-card .vs{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--muted);
+  margin-top:9px;padding-top:9px;border-top:1px dotted var(--line)}
+.char-card .vs b{color:var(--ink-2)}
+
+/* ============ 校对 ============ */
+.chk{border-bottom:1.5px dashed var(--accent);cursor:help;color:var(--accent);font-weight:500}
+.proof{border:1px solid var(--accent);border-radius:4px;background:var(--paper);padding:0;
+  overflow:hidden;margin:26px 0}
+.proof-h{background:var(--accent);color:#fff;padding:15px 24px;font-family:var(--mono);
+  font-size:11px;letter-spacing:.28em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+.proof-h span{font-family:var(--sans);letter-spacing:.05em;font-size:12px;opacity:.85}
+.proof ol{margin:0;padding:22px 26px 24px 46px}
+.proof li{margin-bottom:15px;font-family:var(--serif);font-size:15px;line-height:1.95;color:var(--ink-2)}
+.proof li:last-child{margin-bottom:0}
+.proof li b{color:var(--accent);font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+  display:block;margin-bottom:3px;text-transform:uppercase}
+.proof li .q-loc{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.12em}
+
+.foot{margin-top:70px;padding-top:30px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin:18px 0 0;font-family:var(--mono);
+  font-size:10.5px;letter-spacing:.12em;color:var(--muted)}
+.legend i{font-style:normal;display:inline-flex;align-items:center;gap:7px}
+.legend .dot{width:9px;height:9px;border-radius:2px;display:inline-block}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:1080px){
+  .shell{grid-template-columns:1fr;gap:0}
+  .toc{position:static;max-height:none;padding:22px 0 0;overflow:visible}
+  .toc-list{display:flex;gap:6px;overflow-x:auto;padding-bottom:12px}
+  .toc a{flex:0 0 auto;border-left:0;border-bottom:2px solid transparent;padding:8px 12px;white-space:nowrap}
+  .toc a.active{border-left:0;border-bottom-color:var(--accent);transform:none}
+}
+@media(max-width:680px){
+  .shell{padding:0 15px 90px}
+  .topbar-in{padding:11px 15px;gap:12px}
+  .q{padding:22px 18px 20px}
+  .arow{grid-template-columns:1fr;gap:10px}
+  .atag{justify-self:start}
+  .row{grid-template-columns:1fr}
+  .zh{border-right:0;border-bottom:1px solid var(--line)}
+  .hero{padding:36px 0 10px}
+  .hero-meta div{flex:1 1 45%;border-right:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ============ PRINT ============ */
+@media print{
+  html[data-theme],:root{--bg:#fff;--paper:#fff;--paper-2:#fff;--ink:#000;--ink-2:#111;
+    --muted:#333;--line:#000;--line-2:#000;--accent:#000;--accent-soft:#fff;--indigo:#000;--gold:#000;--ok:#000}
+  body{background:#fff!important;color:#000!important;font-size:11.5pt;background-image:none!important}
+  .topbar,.toc,.tools,.ans-btn,.master,.foot{display:none!important}
+  .shell{display:block;max-width:100%;padding:0}
+  .q{break-inside:avoid;page-break-inside:avoid;border:1px solid #000;box-shadow:none;margin:14px 0;padding:14px 16px}
+  .ans{display:block!important;border-top:1px solid #000}
+  .ans .arow{border-bottom:1px solid #999}
+  .atag{background:#000!important;color:#fff!important}
+  .arow.w .atag{background:#fff!important;color:#000!important;border:1px solid #000}
+  .proof{border:2px solid #000}
+  .proof-h{background:#000!important;color:#fff!important}
+  .char-card{border:1px solid #000}
+  .chk{border-bottom:1px solid #000;color:#000}
+  .yi{display:block!important}
+  a{text-decoration:none;color:#000}
+  .hero h2 em::after{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="seal">培优</div>
+      <h1>14周语文培优题<small>Full Paper · Analysis · Proofreading</small></h1>
+    </div>
+    <div class="progress-wrap">
+      <div class="p-label"><span>掌握进度</span><b id="pText">0 / 9</b></div>
+      <div class="p-track"><div class="p-fill" id="pFill"></div></div>
+    </div>
+    <div class="tools">
+      <button class="btn solid" id="btnExpand">全部展开</button>
+      <button class="btn" id="btnCollapse">全部收起</button>
+      <button class="btn" id="btnTrans">隐藏译文</button>
+      <button class="btn" id="btnTheme">深色模式</button>
+      <button class="btn" id="btnReset">重置进度</button>
+    </div>
+  </div>
+</div>
+
+<div class="shell">
+
+  <!-- ================= TOC ================= -->
+  <nav class="toc">
+    <div class="toc-h">目录 · Contents</div>
+    <div class="toc-list">
+      <a href="#top"><i>00</i>卷首说明</a>
+      <a href="#sec1"><i>I</i>基础与语言运用</a>
+      <a href="#q1"><i>01</i>病句辨析</a>
+      <a href="#q2"><i>02</i>语句排序</a>
+      <a href="#q3"><i>03</i>动物描写方法</a>
+      <a href="#q4"><i>04</i>语段综合（字音字形·词语·病句）</a>
+      <a href="#chars"><i>附</i>字形字音放大核对</a>
+      <a href="#sec2"><i>II</i>非连续性文本</a>
+      <a href="#q5"><i>05</i>野生动物保护</a>
+      <a href="#q6"><i>06</i>中国饮食文化</a>
+      <a href="#sec3"><i>III</i>文言文阅读</a>
+      <a href="#q7"><i>07</i>《狼》与《谐铎》对比</a>
+      <a href="#sec4"><i>IV</i>综合性学习</a>
+      <a href="#q8"><i>08</i>保护野生动物家园</a>
+      <a href="#sec5"><i>V</i>研学活动</a>
+      <a href="#q9"><i>09</i>亲近动物·保护动物</a>
+      <a href="#proof"><i>附</i>校对清单</a>
+    </div>
+  </nav>
+
+  <!-- ================= MAIN ================= -->
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="kicker">Weekly Paper No.14 · 七年级语文 · 全卷精解</div>
+      <h2>14周语文<br><em>培优题</em>全卷精解</h2>
+      <p class="sub">题面完整提取 · 参考答案 · 考点／思路／易错点三层解析 · 课外古文逐句对照 · 原卷瑕疵红批校对</p>
+
+      <div class="hero-meta">
+        <div><span>Questions</span><strong>9 大题</strong></div>
+        <div><span>Sub-items</span><strong>22 小问</strong></div>
+        <div><span>Texts</span><strong>2 则古文</strong></div>
+        <div><span>Materials</span><strong>6 则材料</strong></div>
+        <div><span>Figures</span><strong>4 幅图</strong></div>
+        <div><span>Proof Notes</span><strong>12 条</strong></div>
+      </div>
+
+      <div class="notice">
+        <span class="lg">资料来源</span>
+        本卷据 <b>文档1（试题 2 页）</b> 与 <b>文档2（答案 1 页）</b> 整理，两份材料均已完整提供、无截断。原文按试卷图文顺序提取（题干—材料—插图—小问）。<br>
+        <span class="lg">校对原则</span>
+        原卷自身的<b>缺小题、序号跳号、重复编号、错别字、题面与答案互相矛盾</b>等问题，一律<b>不作静默修改</b>：正文中以<span class="chk">虚线红字</span>标出存疑处，每题解析下附「校对」批注，文末另附<b>校对清单</b>。<br>
+        <span class="lg">插图</span>
+        海报、会标、熊猫照片等原扫描位图无法原样嵌入，已用<b>内嵌 SVG 矢量示意图</b>替代（无外链、断网可用），并在图注中标明。
+        <div class="legend">
+          <i><span class="dot" style="background:var(--accent)"></span>校对／原卷瑕疵</i>
+          <i><span class="dot" style="background:var(--indigo)"></span>考点</i>
+          <i><span class="dot" style="background:var(--gold)"></span>解题思路</i>
+          <i><span class="dot" style="background:var(--muted)"></span>易错点</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 1 ================= -->
+    <section class="sec" id="sec1">
+      <div class="sec-head">
+        <div class="no">Ⅰ</div>
+        <h3>基础与语言运用</h3>
+        <div class="en">Foundation &amp; Language Use</div>
+      </div>
+
+      <!-- ===== Q1 ===== -->
+      <article class="q" id="q1" data-id="q1">
+        <div class="q-head">
+          <div class="q-num">01</div>
+          <div class="q-tag">病句辨析</div>
+          <div class="q-type">选择题 · 单项</div>
+          <label class="master"><input type="checkbox" data-master="q1"> 已掌握</label>
+        </div>
+        <div class="stem">
+          <p><b>1．下列句子有语病的一项是（　　）</b></p>
+          <ul class="opts">
+            <li><b>A</b><span>这个有生命的词唤醒了我的灵魂，给我的灵魂带来了光明、希望和快乐。</span></li>
+            <li><b>B</b><span>这个词被印到我的心上，十几年过去，至今还能信口说出。</span></li>
+            <li><b>C</b><span>电影《万里归途》讲述的是我国外交官深入战火<span class="chk">纷域</span>，在赤手空拳的情况下带领同胞回国的故事。</span></li>
+            <li><b>D</b><span>中华优秀传统文化注重修身养性，如"己所不欲，勿施于人""吾日三省吾身""言必信，行必果"等，都体现着对自身品德修养的重视。</span></li>
+          </ul>
+        </div>
+        <button class="ans-btn" aria-expanded="false"><span>显示答案与解析</span><span class="chev">▼</span></button>
+        <div class="ans">
+          <div class="arow s"><div class="tag">参考答案</div><div class="abody">
+            <span class="big">C</span>
+            答案页原表述：<strong>"ABD正确，C有误。成分残缺，应在句末加'的故事'；故选：C。"</strong>
+          </div></div>
+          <div class="arow k"><div class="tag">考点</div><div class="abody">
+            <span class="kao">常见病句类型 —— 成分残缺（宾语中心语残缺）</span>
+            辨析句子主干是否完整：主语、谓语、宾语（中心语）三者缺一，句子即"成分残缺"。
+          </div></div>
+          <div class="arow k"><div class="tag">解题思路</div><div class="abody">
+            <ol class="step">
+              <li>先<b>压缩主干</b>。A 项主干"词唤醒了灵魂，带来了光明、希望和快乐"，完整；B 项"词被印到心上……至今还能信口说出"，前后主语一致，完整；D 项"传统文化注重修身养性……都体现着对自身品德修养的重视"，判断句完整。</li>
+              <li>再看 C 项：谓语"讲述的是"后面应有一个名词性的宾语中心语与之呼应，构成"讲述的是……的<strong>故事／壮举</strong>"的判断句式。按答案页的说法，此处<strong>缺少宾语中心语</strong>，应在句末补出"的故事"。</li>
+              <li>据此锁定 C。</li>
+            </ol>
+          </div></div>
+          <div class="arow y"><div class="tag">易错点</div><div class="abody">
+            <ul>
+              <li>误把 D 项引号中的文言名句（"己所不欲，勿施于人"等）当作"前后矛盾／语序不当"，从而错选 D；引号内是引用成分，不参与句子成分分析。</li>
+              <li>看到 C 项中有"讲述的是……的故事"就认为结构完整，忽略"的是"字句对宾语中心语的要求。</li>
+              <li>"深入战火<span class="chk">纷域</span>"一语本身也欠通（疑为"战火纷飞的异域"之讹），易干扰判断。</li>
+            </ul>
+          </div></div>
+          <div class="arow w"><div class="tag">校对</div><div class="abody">
+            <strong>原卷／答案存在矛盾：</strong>答案页称"应在句末加'的故事'"，但本卷扫描件 C 项末尾<b>已印有"的故事"</b>。二者必有一误——可能是题面漏印，也可能是答案表述有误。请对照纸质卷核实 C 项句末是否有"的故事"三字。<br>
+            另：<span class="chk">"战火纷域"</span>四字疑为"战火纷飞的异域"等语的讹误或脱字，一并请核。
+          </div></div>
+        </div>
+      </article>
+
+      <!-- ===== Q2 ===== -->
+      <article class="q" id="q2" data-id="q2">
+        <div class="q-head">
+          <div class="q-num">02</div>
+          <div class="q-tag">语句衔接与排序</div>
+          <div class="q-type">选择题 · 单项</div>
+          <label class="master"><input type="checkbox" data-master="q2"> 已掌握</label>
+        </div>
+        <div class="stem">
+          <p><b>2．将下列句子组成语段，顺序排列正确的一项是（　　）</b></p>
+          <ul class="opts" style="grid-template-columns:1fr 1fr">
+            <li><b>①</b><span>当爬上山顶，发现自己是孤独的。</span></li>
+            <li><b>②</b><span>如果问我是否后悔，我会肯定地回答，不后悔。</span></li>
+            <li><b>③</b><span>山顶，除了梦想，也是荒芜的。</span></li>
+            <li><b>④</b><span>可是，当我们努力向上的时候，我们的同伴越来越少。</span></li>
+            <li><b>⑤</b><span>人生，如同爬山，我们有无数的同伴，为了同一个目标，同一个梦想。</span></li>
+            <li><b>⑥</b><span>就像智者所言，自己不断地往上爬，追求着自己的梦想。</span></li>
+          </ul>
+          <ul class="opts">
+            <li><b>A</b><span>⑤⑥④①③②</span></li>
+            <li><b>B</b><span>⑤①③④⑥②</span></li>
+            <li><b>C</b><span>①③②④⑤⑥</span></li>
+            <li><b>D</b><span>④①③②⑤⑥</span></li>
+          </ul>
+        </div>
+        <button class="ans-btn" aria-expanded="false"><span>显示答案与解析</span><span class="chev">▼</span></button>
+        <div class="ans">
+          <div class="arow s"><div class="tag">参考答案</div><div class="abody"><span class="big">A</span>⑤⑥④①③②</div></div>
+          <div class="arow k"><div class="tag">考点</div><div class="abody">
+            <span class="kao">语句衔接与排序 —— 抓中心句、抓关联词、抓话题链</span>
+            常用方法：确定首句 → 利用关联词与代词捆绑相邻句 → 用排除法验证。
+          </div></div>
+          <div class="arow k"><div class="tag">解题思路</div><div class="abody">
+            <ol class="step">
+              <li><b>定首句</b>：⑤"人生，如同爬山……为了同一个目标，同一个梦想"是全段的中心句，由"人生"引出"爬山"这一比喻，应居段首。据此先排除以①、④开头的 C、D。</li>
+              <li><b>接第二句</b>：⑥"就像智者所言……追求着自己的梦想"紧承⑤句末的"<strong>梦想</strong>"，是同一话题的延伸，故话题的延伸，故⑤⑥相连。</li>
+              <li><b>找转折</b>：④以"<strong>可是</strong>"领起，讲"同伴越来越少"，与⑤⑥的"无数同伴／不断上爬"构成转折，排第三。</li>
+              <li><b>顺事件</b>：①"当爬上山顶，发现自己是孤独的"承接"同伴越来越少"；③"山顶，除了梦想，也是荒芜的"补写山顶景象；②"如果问我是否后悔……不后悔"以自问自答收束全段。</li>
+              <li>综上为 ⑤⑥④①③②，选 A；B 项（⑤①③④⑥②）把①③提前，割裂了⑥与⑤的"梦想"勾连，排除。</li>
+            </ol>
+          </div></div>
+          <div class="arow y"><div class="tag">易错点</div><div class="abody">
+            <ul>
+              <li>只看"爬山—山顶"的事件顺序，把①③紧接在⑤之后（即误选 B），忽略⑥句中"梦想"对⑤句的照应。</li>
+              <li>忽略④句的关联词"可是"——转折词必须出现在被转折内容之后。</li>
+              <li>把②"如果问我是否后悔"误当作疑问句放中间，其实它是<strong>全段的总结句</strong>，应在末尾。</li>
+            </ul>
+          </div></div>
+          <div class="arow w"><div class="tag">校对</div><div class="abody">
+            答案页解析中"<span class="chk">所以⑤放①句开头合适</span>""<span class="chk">①紧承其后，①紧扣⑤句的'梦想'</span>"两处，结合上下文应为"⑤放<strong>段首</strong>""<strong>⑥</strong>紧承其后、⑥紧扣⑤句的'梦想'"，并据"⑤⑥④"排除 B。扫描件此处字迹辨识度低，请对照纸质卷核实原文表述。
+          </div></div>
+        </div>
+      </article>
+
+      <!-- ===== Q3 ===== -->
+      <article class="q" id="q3" data-id="q3">
+        <div class="q-head">
+          <div class="q-num">03</div>
+          <div class="q-tag">写作方法</div>
+          <div class="q-type">选择题 · 单项</div>
+          <label class="master"><input type="checkbox" data-master="q3"> 已掌握</label>
+        </div>
+        <div class="stem">
+          <p><b>3．描写动物时，要展现动物的特点和魅力，下面说法有误的一项是（　　）</b></p>
+          <ul class="opts">
+            <li><b>A</b><span>可以通过描写动物的外形特征，包括体形、体态、特殊部位等，例如：小兔子的耳朵很长且柔软，全身雪白，尾巴像小绒球般可爱。</span></li>
+            <li><b>B</b><span>可以通过具体的细节来展现动物的可爱或独特之处，例如，小狗湿润的鼻子、大大的眼睛，以及它忠诚和活泼的性格等。</span></li>
+            <li><b>C</b><span>可以通过描写动物的生活习性来表现，例如，小猫在吃饭时会左看看、右嗅嗅，遇到陌生人则会放心大胆地吃起来。</span></li>
+            <li><b>D</b><span>可以用比喻、拟人等修辞手法增强描述的生动性和形象性，例如，将孔雀的尾巴比作一把扇子，形容其毛色美丽，但不能融入作者的情感，以免影响文章的真实感。</span></li>
+          </ul>
+        </div>
+        <button class="ans-btn" aria-expanded="false"><span>显示答案与解析</span><span class="chev">▼</span></button>
+        <div class="ans">
+          <div class="arow s"><div class="tag">参考答案</div><div class="abody"><span class="big">C</span>
+            答案页原表述：<strong>"AB正确，C有误，'小猫在吃饭时会左看看、右嗅嗅，遇到陌生人则会放心大胆地吃起来'前后矛盾……故选：C。"</strong>（答案页对 D 项未作评价）
+          </div></div>
+          <div class="arow k"><div class="tag">考点</div><div class="abody">
+            <span class="kao">动物描写的方法与示例的匹配性判断</span>
+            要求：描写方法（外形／细节／习性／修辞）与所举例子必须自洽，且符合生活实际。
+          </div></div>
+          <div class="arow k"><div class="tag">解题思路</div><div class="abody">
+            <ol class="step">
+              <li>看"说法"是否正确，再看"例子"能否支撑说法。</li>
+              <li>A 项：外形描写＋比喻，例子（长耳、雪白、尾似绒球）与"外形特征"吻合，正确。</li>
+              <li>B 项：细节描写（湿鼻子、大眼睛）＋性格（忠诚活泼），能体现"可爱或独特之处"，正确。</li>
+              <li>C 项：例子<strong>前后矛盾</strong>——既说小猫吃饭时"左看看、右嗅嗅"（警觉、不放心），又说"遇到陌生人则会放心大胆地吃起来"，不合常理，也无法支撑"生活习性"的描写作用。</li>
+            </ol>
+          </div></div>
+          <div class="arow y"><div class="tag">易错点</div><div class="abody">
+            <ul>
+              <li>只看前半句"通过描写生活习性来表现"这一说法正确，便认定 C 无误，没有细读例子内部的逻辑矛盾。</li>
+              <li>误选 A：以为"尾巴像小绒球"是修辞、不属于"外形特征"，其实比喻正是外形描写的常用手段。</li>
+            </ul>
+          </div></div>
+          <div class="arow w"><div class="tag">校对</div><div class="abody">
+            <strong>D 项表述存在争议：</strong>"但不能融入作者的情感，以免影响文章的真实感"这一说法本身并不严谨——描写动物时通常<strong>可以</strong>适当融入作者情感，只要不违背事实即可。原卷答案选 C，D 项未被评价，试题选项可能不够严密。请对照纸质卷并与任课教师确认。<br>
+            另：答案页该题首句写作"<span class="chk">AB正确</span>"，未提 D，疑应为"ABD正确"。
+          </div></div>
+        </div>
+      </article>
+
+      <!-- ===== Q4 ===== -->
+      <article class="q" id="q4" data-id="q4">
+        <div class="q-head">
+          <div class="q-num">04</div>
+          <div class="q-tag">语段综合</div>
+          <div class="q-type">字音 · 字形 · 词语 · 病句（4 小问）</div>
+          <label class="master"><input type="checkbox" data-master="q4"> 已掌握</label>
+        </div>
+
+        <div class="stem">
+          <p><b>4．少年的书页应展疏朗，少年时代便留下许多珍贵的记忆。在（　①　）的时光长河中，亲情的呵护、师长的教诲、朋友的陪伴纷纷涌来。</b></p>
+          <p>①少年珍贵的感悟是因为其真切的生活经历的原因决定的。</p>
+          <p>②少年<span class="chk">（　①　）</span>的少年<span class="chk">意气</span>，处处皆有直面困难的勇气。</p>
+          <p>③少年当怀揣着梦想，与志同道合的伙伴，心中满怀热忱，心无旁（wù）地奔跑在自己的远方。</p>
+          <p>④少年是一段晨光<span class="chk">朗润</span>而兼有<span class="chk">梦思</span>的时光。它正阔步向前，（zhàn）放出独属于青春的光彩。</p>
+        </div>
+
+        <div class="mat" style="border-color:var(--accent)">
+          <h5 style="color:var(--accent)">校对 · 原卷瑕疵</h5>
+          <p style="text-indent:0;font-family:var(--sans);font-size:13.5px;line-height:1.95">
+            本语段扫描件中有多处文字辨识度不足，已用<span class="chk">虚线</span>标出，未作改写：<br>
+            ① 语段首句"<span class="chk">（　①　）</span>的时光长河中"与第②句中的括号，两处<strong>词序与位置难以确认</strong>。据答案页，本题设<strong>两个选词空</strong>：第一空在"少年成长中思想由模糊到清晰的过程"处，第二空在"<strong>时光长河</strong>"处。<br>
+            ② 第②句原文扫描辨识为"少年热爱的少<span class="chk">轻</span>气"，语义不通，疑为"少年<span class="chk">意气</span>"之类的讹字。<br>
+            ③ 第④句"<span class="chk">晨光射朗而兼得梦望思梦</span>"（扫描辨识）文意不畅，此处暂按可通之意录入，请对照纸质卷核实。<br>
+            ④ 第(3)小问选项中的"<span class="chk">觉怡</span>"一词，现代汉语不常见，疑为讹字或生造词，请对照纸质卷核实用字。
+          </p>
+        </div>
+
+        <!-- (1) -->
+        <div style="margin-top:26px">
+          <p class="stem" style="margin-bottom:10px"><b>（1）文中加点字注音错误的一项是（　　）</b></p>
+          <ul class="opts" style="grid-template-columns:1fr 1fr">
+            <li><b>A</b><span>静谧（<b style="font-family:var(--mono)">mì</b>）</span></li>
+            <li><b>B</b><span>汲取（<b style="font-family:var(--mono)">xī</b>）</span></li>
+            <li><b>C</b><span>热忱（<b style="font-family:var(--mono)">chén</b>）</span></li>
+            <li><b>D</b><span>教诲（<b style="font-family:var(--mono)">huì</b>）</span></li>
+          </ul>
+        </div>
+        <button class="ans-btn" aria-expanded="false"><span>显示答案与解析（4）</span><span class="chev">▼</span></button>
+        <div class="ans">
+          <div class="arow s"><div class="tag">参考答案</div><div class="abody"><span class="big">B</span>
+            "汲取"的"<strong>汲</strong>"应读 <strong>jí</strong>，意为汲取、吸取。A、C、D 注音均正确。</div></div>
+          <div class="arow k"><div class="tag">考点</div><div class="abody"><span class="kao">常用字的正确读音 —— 形声字误读</span>
+            重点考查因声旁、形近字干扰而产生的误读。</div></div>
+          <div class="arow k"><div class="tag">解题思路</div><div class="abody">
+            <ol class="step">
+              <li>逐项核对：<b>静谧</b> mì（安宁、寂静）；<b>热忱</b> chén（情意深厚）；<b>教诲</b> huì（教导），三者均正确。</li>
+              <li><b>汲取</b>的"汲"读 <b>jí</b>，本义是从下往上打水，引申为吸取；写成 xī 是受形近字"吸"的影响。</li>
+              <li>故选 B。</li>
+            </ol>
+          </div></div>
+          <div class="arow y"><div class="tag">易错点</div><div class="abody">
+            <ul>
+              <li>"汲"误读为 xī（与"吸"混同）——最典型的错误。</li>
+              <li>"忱"误读为 zhěn 或 chěng；"诲"误读为 huǐ（与"悔"混同）。</li>
+            </ul>
+          </div></div>
+        </div>
+
+        <!-- (2) -->
+        <div style="margin-top:26px">
+          <p class="stem" style="margin-bottom:10px"><b>（2）请帮小语在研学日记括号处依次补充汉字，全部正确的一项是（　　）</b></p>
+          <ul class="opts" style="grid-template-columns:1fr 1fr">
+            <li><b>A</b><span>骛　绽</span></li>
+            <li><b>B</b><span>鹜　绽</span></li>
+            <li><b>C</b><span>骛　淀</span></li>
+            <li><b>D</b><span>鹜　淀</span></li>
+          </ul>
+        </div>
+        <button class="ans-btn" aria-expanded="false"><span>显示答案与解析（4-2）</span><span class="chev">▼</span></button>
+        <div class="ans">
+          <div class="arow s"><div class="tag">参考答案</div><div class="abody"><span class="big">A</span>依次填写"<strong>骛</strong>""<strong>绽</strong>"。</div></div>
+          <div class="arow k"><div class="tag">考点</div><div class="abody"><span class="kao">字形辨析 —— 形近字、同音字</span>
+            通过偏旁（形旁）表义功能判断正字。</div></div>
+          <div class="arow k"><div class="tag">解题思路</div><div class="abody">
+            <ol class="step">
+              <li>第一处"<strong>心无旁（wù）</strong>"：应作"<strong>心无旁骛</strong>"。"<strong>骛</strong>"从"马"，本义纵横奔驰，引申为<strong>追求</strong>；"心无旁骛"指心思集中，没有杂念。而"<strong>鹜</strong>"从"鸟"，指<strong>鸭子</strong>，如"趋之若鹜"，与语境不符。</li>
+              <li>第二处"<strong>（zhàn）放</strong>"：应作"<strong>绽放</strong>"。"<strong>绽</strong>"从"纟"，本义衣缝裂开，引申为<strong>开放、显露</strong>，形容花朵开放或光彩显露。而"<strong>淀</strong>"从"氵"，指<strong>沉淀、浅湖</strong>，与语境不符。</li>
+              <li>两处依次为"骛""绽"，选 A。</li>
+            </ol>
+          </div></div>
+          <div class="arow y"><div class="tag">易错点</div><div class="abody">
+            <ul>
+              <li><b>骛／鹜</b>：均读 wù，区别在形旁——"马"表追求、"鸟"表鸭子。成语"趋之若鹜"用"鹜"，"心无旁骛""好高骛远"用"骛"。</li>
+              <li><b>绽／淀</b>：均读 zhàn / diàn 音近易混，"绽开""绽放"用"绽"（纟），"沉淀""白洋淀"用"淀"（氵）。</li>
+            </ul>
+          </div></div>
+        </div>
+
+        <!-- (3) -->
+        <div style="margin-top:26px">
+          <p class="stem" style="margin-bottom:10px"><b>（3）请帮小语从两处括号中依次选出词语，最恰当的一项是（　　）</b></p>
+          <ul class="opts" style="grid-template-columns:1fr 1fr">
+            <li><b>A</b><span>觉悟　绵绵不绝</span></li>
+            <li><b>B</b><span>觉悟　滔滔不绝</span></li>
+            <li><b>C</b><span><span class="chk">觉怡</span>　滔滔不绝</span></li>
+            <li><b>D</b><span><span class="chk">觉怡</span>　绵绵不绝</span></li>
+          </ul>
+        </div>
+        <button class="ans-btn" aria-expanded="false"><span>显示答案与解析（4-3）</span><span class="chev">▼</span></button>
+        <div class="ans">
+          <div class="arow s"><div class="tag">参考答案</div><div class="abody"><span class="big">C</span>依次选"<strong class="chk">觉怡</strong>"、"<strong>滔滔不绝</strong>"。</div></div>
+          <div class="arow k"><div class="tag">考点</div><div class="abody"><span class="kao">近义词辨析与语境运用</span>
+            从词义侧重、搭配对象、语体色彩三个角度取舍。</div></div>
+          <div class="arow k"><div class="tag">解题思路</div><div class="abody">
+            <ol class="step">
+              <li><b>第一空</b>：答案页释"<span class="chk">觉怡</span>"为"因迷惑而明白，觉悟清醒"；"觉悟"则"由迷惑而明白，由模糊而认清，多指思想认识"。此处写<strong>少年成长中思想由模糊到清晰的过程</strong>，据答案取"觉怡"。</li>
+              <li><b>第二空</b>：搭配对象是"<strong>时光长河</strong>"。"<strong>滔滔不绝</strong>"形容水势盛大、川流不息，取其<strong>浩大绵长</strong>之意；"绵绵不绝"多形容人、车、马队伍等<strong>前后相接、连续不断</strong>，与"长河"之浩大不甚相合。</li>
+              <li>依次为"觉怡""滔滔不绝"，选 C。</li>
+            </ol>
+          </div></div>
+          <div class="arow y"><div class="tag">易错点</div><div class="abody">
+            <ul>
+              <li>"滔滔不绝"常见义是"说话连续不断"，容易因此误判为不合"长河"语境——此处取的是它的<strong>本义（水势盛大）</strong>。</li>
+              <li>"绵绵不绝"看似更合"长河"绵长之意，实则其侧重"连续不断"而非"水势浩大"。</li>
+            </ul>
+          </div></div>
+          <div class="arow w"><div class="tag">校对</div><div class="abody">
+            <strong>①"<span class="chk">觉怡</span>"一词</strong>：现代汉语常用词中未见此词，疑为"觉怡（？）""觉悟"或他词之讹，请对照纸质卷核实选项用字。<br>
+            <strong>②括号位置</strong>：答案页称第一空对应"少年成长中思想由模糊到清晰"，与本卷语段中的具体括号位置难以对应，请对照纸质卷核实该括号所在句子。<br>
+            <strong>③选项顺序</strong>：选项 A–D 的两组词与顺序系据答案页"故选：C"反推排列，扫描件中该题选项排印不够清晰，请核对。
+          </div></div>
+        </div>
+
+        <!-- (4) -->
+        <div style="margin-top:26px">
+          <p class="stem" style="margin-bottom:10px"><b>（4）上面语段中画横线的句子，有语病的一项是（　　）</b></p>
+          <ul class="opts" style="grid-template-columns:1fr 1fr">
+            <li><b>A</b><span>①</span></li>
+            <li><b>B</b><span>②</span></li>
+            <li><b>C</b><span>③</span></li>
+            <li><b>D</b><span>④</span></li>
+          </ul>
+        </div>
+        <button class="ans-btn" aria-expanded="false"><span>显示答案与解析（4-4）</span><span class="chev">▼</span></button>
+        <div class="ans">
+          <div class="arow s"><div class="tag">参考答案</div><div class="abody">
+            <span class="big">A（①）</span>
+            <strong>注：</strong>答案页解析明确认定"<strong>第①句</strong>"有语病，但结论却写作"<span class="chk">故选：C</span>"。按解析内容应选 <strong>A</strong>（即第①句）。此处保留原卷矛盾，未作静默修改。
+          </div></div>
+          <div class="arow k"><div class="tag">考点</div><div class="abody"><span class="kao">病句辨析 —— 句式杂糅</span>
+            两种句式套叠在一起，导致结构混乱、语意重复。</div></div>
+          <div class="arow k"><div class="tag">解题思路</div><div class="abody">
+            <ol class="step">
+              <li>抓标志词：第①句"<strong>是因为……的原因</strong>"与"<strong>是……决定的</strong>"两种句式同时出现，属于典型句式杂糅。</li>
+              <li>改法二选一：改为"少年珍贵的感悟，<strong>是由其真切的生活经历决定的</strong>"；或改为"少年珍贵的感悟，<strong>是因为其真切的生活经历</strong>"。</li>
+              <li>②③④句（依答案页"ABD正确"之意）无语病。</li>
+            </ol>
+          </div></div>
+          <div class="arow y"><div class="tag">易错点</div><div class="abody">
+            <ul>
+              <li>只凭语感觉得①句"读着别扭"却说不出原因——记住杂糅标志："是因为……造成的／是因为……的原因／本着……为原则／被……所"。</li>
+              <li>误以为③句"少年当怀揣着梦想，与志同道合的伙伴……"成分残缺（缺谓语），其实"当……"为状语，主语承前省略，属于正常表达。</li>
+            </ul>
+          </div></div>
+          <div class="arow w"><div class="tag">校对</div><div class="abody">
+            <strong>答案与解析自相矛盾：</strong>解析指认第①句（句式杂糅），末句却标"故选：C"（对应③）。按解析应为 <b>A</b>。请对照纸质卷核实选项标号与答案。<br>
+            另：答案页表述"ABD正确"与"故选：C"前后不一致，一并请核。
+          </div></div>
+        </div>
+      </article>
+
+      <!-- ===== 字词放大核对 ===== -->
+      <section class="sec" id="chars" style="margin-top:52px">
+        <div class="sec-head" style="border-bottom-width:1px">
+          <div class="no" style="font-size:30px">附</div>
+          <h3 style="font-size:21px">字形字音 · 放大核对</h3>
+          <div class="en">Glyph &amp; Pronunciation Check</div>
+        </div>
+        <p style="font-family:var(--serif);color:var(--ink-2);font-size:15px;line-height:2;margin:18px 0 0">
+          以下为本卷涉及的<strong>加点字、形近字、易误读字</strong>，放大排印以便与纸质卷逐一比对。红字为易错点或本卷存疑用字。
+        </p>
+        <div class="char-grid">
+          <div class="char-card"><span class="big">汲<em>取</em></span><div class="py">jí qǔ</div>
+            <div class="ex">本义从下往上打水，引申为吸取。</div><div class="vs">误读 <b>xī</b>（与"吸"混同）</div></div>
+          <div class="char-card"><span class="big">静<em>谧</em></span><div class="py">jìng mì</div>
+            <div class="ex">安宁，寂静。</div><div class="vs">形近 <b>谥 / 溢</b></div></div>
+          <div class="char-card"><span class="big">热<em>忱</em></span><div class="py">rè chén</div>
+            <div class="ex">情意深厚、真诚。</div><div class="vs">误读 <b>zhěn / chěng</b></div></div>
+          <div class="char-card"><span class="big">教<em>诲</em></span><div class="py">jiào huì</div>
+            <div class="ex">教导，训诲。</div><div class="vs">形近 <b>悔（huǐ）</b></div></div>
+          <div class="char-card"><span class="big">心无旁<em>骛</em></span><div class="py">wù</div>
+            <div class="ex">"骛"从马，追求。心思集中，没有杂念。</div><div class="vs">对 <b>鹜</b>（从鸟，鸭子）· 趋之若<b>鹜</b></div></div>
+          <div class="char-card"><span class="big"><em>绽</em>放</span><div class="py">zhàn</div>
+            <div class="ex">"绽"从纟，裂开、开放。</div><div class="vs">对 <b>淀</b>（从氵，沉淀／浅湖）</div></div>
+          <div class="char-card"><span class="big">受其<em>敌</em></span><div class="py">dí</div>
+            <div class="ex">《狼》"恐前后受其敌"：<strong>敌＝动词，攻击</strong>。</div><div class="vs">非名词 <b>"敌人"</b> · 以今律古</div></div>
+          <div class="char-card"><span class="big">假<em>寐</em></span><div class="py">mèi</div>
+            <div class="ex">睡觉；假寐＝假装睡觉。</div><div class="vs">形近 <b>寤（wù）</b></div></div>
+          <div class="char-card"><span class="big"><em>尻</em>尾</span><div class="py">kāo</div>
+            <div class="ex">屁股。"止露尻尾"。</div><div class="vs">形近 <b>九 / 局</b></div></div>
+          <div class="char-card"><span class="big"><em>苫</em>蔽</span><div class="py">shàn bì</div>
+            <div class="ex">覆盖，遮蔽。</div><div class="vs">误读 <b>zhān</b></div></div>
+          <div class="char-card"><span class="big"><em>眈</em>眈</span><div class="py">dān dān</div>
+            <div class="ex">注视的样子。</div><div class="vs">形近 <b>沈 / 忱</b></div></div>
+          <div class="char-card"><span class="big">狼亦<em>黠</em></span><div class="py">xiá</div>
+            <div class="ex">狡猾。</div><div class="vs">形近 <b>洁 / 诘</b></div></div>
+          <div class="char-card"><span class="big"><em>觉怡</em>？</span><div class="py">jué yí</div>
+            <div class="ex" style="color:var(--accent)">第4题(3)选项用字，答案页作"觉怡"。</div><div class="vs">疑为讹字 · <b>请对照纸质卷</b></div></div>
+          <div class="char-card"><span class="big"><em>焦奇</em>／焦惫</span><div class="py">jiāo qí</div>
+            <div class="ex" style="color:var(--accent)">乙文人名，原卷前后用字不一。</div><div class="vs">答案页作 <b>焦奇</b> · 请核</div></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ================= SECTION 2 ================= -->
+    <section class="sec" id="sec2">
+      <div class="sec-head">
+        <div class="no">Ⅱ</div>
+        <h3>非连续性文本阅读</h3>
+        <div class="en">Non-continuous Texts</div>
+      </div>
+
+      <!-- ===== Q5 ===== -->
+      <article class="q" id="q5" data-id="q5">
+        <div class="q-head">
+          <div class="q-num">05</div>
+          <div class="q-tag">材料阅读</div>
+          <div class="q-type">信息提取 · 图文理解</div>
+          <label class="master"><input type="checkbox" data-master="q5"> 已掌握</label>
+        </div>
+
+        <div class="stem"><p><b>5．阅读材料，完成下列问题。</b></p></div>
+
+        <div class="mat">
+          <h5>材料一</h5>
+          <p>我国地域辽阔，具有多种自然环境和气候条件，动物资源丰富。根据中国生物多样性公约保护计划的数据，我国的哺乳类动物有 499 种，鸟类 1186 种，爬行类动物 376 种，两栖类动物 279 种，鱼类 2084 种，分别占世界同类动物种类的 12.5%、13.1%、6.0%、7.0%、12.1%。</p>
+        </div>
+        <div class="mat">
+          <h5>材料二</h5>
+          <p>我国的野生动物资源呈<span class="chk">下将</span>趋势，有许多种类已处于灭绝或濒危状态。如原麝、高鼻羚、新疆虎等 10 多种珍稀动物已经灭绝或基本绝迹。另外大熊猫、金丝猴、长臂猿、海南坡鹿、东北虎、华南虎、亚洲象、野骆驼等 20 多种珍稀动物濒临灭绝。</p>
+        </div>
+        <div class="mat">
+          <h5>材料三 · 野生动物保护宣传海报</h5>
+          <div class="fig">
+            <svg viewBox="0 0 520 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="野生动物保护宣传海报：别让所有的动物都成为国宝">
+              <defs>
+                <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#14171A"/><stop offset="1" stop-color="#2B3A34"/>
+                </linearGradient>
+                <radialGradient id="glow" cx="0.5" cy="0.42" r="0.55">
+                  <stop offset="0" stop-color="#F2E4C4" stop-opacity="0.32"/><stop offset="1" stop-color="#F2E4C4" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="520" height="330" fill="url(#pg)"/>
+              <rect width="520" height="330" fill="url(#glow)"/>
+              <rect x="16" y="16" width="488" height="298" fill="none" stroke="#F2E4C4" stroke-opacity="0.35" stroke-width="1.4"/>
+              <!-- panda -->
+              <g transform="translate(120,44)">
+                <ellipse cx="86" cy="96" rx="72" ry="66" fill="#F5F1E8"/>
+                <circle cx="30" cy="38" r="27" fill="#1B1E1C"/>
+                <circle cx="142" cy="38" r="27" fill="#1B1E1C"/>
+                <ellipse cx="55" cy="92" rx="21" ry="25" fill="#1B1E1C" transform="rotate(-18 55 92)"/>
+                <ellipse cx="117" cy="92" rx="21" ry="25" fill="#1B1E1C" transform="rotate(18 117 92)"/>
+                <circle cx="57" cy="90" r="7" fill="#F5F1E8"/><circle cx="115" cy="90" r="7" fill="#F5F1E8"/>
+                <circle cx="58" cy="91" r="3.4" fill="#14171A"/><circle cx="114" cy="91" r="3.4" fill="#14171A"/>
+                <ellipse cx="86" cy="122" rx="14" ry="10" fill="#1B1E1C"/>
+                <path d="M72 140 q14 12 28 0" stroke="#1B1E1C" stroke-width="3" fill="none" stroke-linecap="round"/>
+              </g>
+              <!-- cage bars -->
+              <g stroke="#F2E4C4" stroke-opacity="0.28" stroke-width="2">
+                <line x1="66" y1="46" x2="66" y2="216"/><line x1="112" y1="42" x2="112" y2="216"/>
+                <line x1="158" y1="40" x2="158" y2="216"/><line x1="204" y1="42" x2="204" y2="216"/>
+                <line x1="250" y1="46" x2="250" y2="216"/>
+                <line x1="58" y1="60" x2="258" y2="60"/>
+              </g>
+              <text x="316" y="128" font-family="'Noto Serif SC','Songti SC',serif" font-size="42" font-weight="900" fill="#F5F1E8" letter-spacing="2">别让所有的</text>
+              <text x="316" y="184" font-family="'Noto Serif SC','Songti SC',serif" font-size="42" font-weight="900" fill="#F5F1E8" letter-spacing="2">动物都成为</text>
+              <text x="316" y="242" font-family="'Noto Serif SC','Songti SC',serif" font-size="46" font-weight="900" fill="#E9B44C" letter-spacing="4">“国宝”</text>
+              <rect x="452" y="236" width="30" height="30" fill="#B0382B"/>
+              <text x="467" y="257" font-family="'Noto Serif SC',serif" font-size="15" fill="#fff" text-anchor="middle">护</text>
+            </svg>
+            <figcaption>图 1 · 野生动物保护宣传海报（内嵌 SVG 矢量示意图；原卷为印刷海报图，位图无法原样嵌入）</figcaption>
+          </div>
+        </div>
+
+        <div style="margin-top:22px">
+          <p class="stem"><b>（1）用简洁的语言概括材料一、材料二的主要内容。</b></p>
+        </div>
+        <button class="ans-btn" aria-expanded="false"><span>显示答案与解析（5-1）</span><span class="chev">▼</span></button>
+        <div class="ans">
+          <div class="arow s"><div class="tag">参考答案</div><div class="abody">
+            <strong>材料一：</strong>我国自然环境和气候条件多样，动物种类多，动物资源在<strong>全球同类动物中占比大</strong>。<br>
+            <strong>材料二：</strong>我国野生动物资源呈<strong>下降趋势</strong>，多种珍稀动物已经<strong>灭绝或濒临灭绝</strong>。
+          </div></div>
+          <div class="arow k"><div class="tag">考点</div><div class="abody"><span class="kao">非连续性文本 —— 信息提取与概括（分材料概括）</span>
+            要求"简洁"，即：删去数据细节，保留核心判断。</div></div>
+          <div class="arow k"><div class="tag">解题思路</div><div class="abody">
+            <ol class="step">
+              <li><b>材料一</b>：先找中心句"我国地域辽阔，具有多种自然环境和气候条件，动物资源丰富"；后半部分的 499 种、1186 种……及百分比，是<strong>支撑性数据</strong>，概括时压缩为"种类多、全球占比大"。</li>
+              <li><b>材料二</b>：首句即中心句"野生动物资源呈下降趋势，有许多种类已处于灭绝或濒危状态"，其后的原麝、新疆虎等为举例，压缩为"下降趋势、已灭绝或濒临灭绝"。</li>
+              <li>两则合并时注意<strong>分材料表述</strong>，不要揉成一团。</li>
+            </ol>
+          </div></div>
+          <div class="arow y"><div class="tag">易错点</div><div class="abody">
+            <ul>
+              <li>抄录具体数字（499 种、12.5%……），变成"罗列数据"而非"概括"。</li>
+              <li>只概括材料二的"濒危"，漏掉材料一的"资源丰富／占比大"，两则材料一正一反的对比关系丢失。</li>
+            </ul>
+          </div></div>
+        </div>
+
+        <div style="margin-top:24px">
+          <p class="stem"><b>（<span class="chk">1</span>）请你谈谈对材料三图片中"别让所有的动物都成为'国宝'"的理解。</b></p>
+        </div>
+        <button class="ans-btn" aria-expanded="false"><span>显示答案与解析（5-2）</span><span class="chev">▼</span></button>
+        <div class="ans">
+          <div class="arow s"><div class="tag">参考答案</div><div class="abody">
+            "国宝"指<strong>极其稀少且濒临灭绝</strong>的珍稀动物。这句话警示人类：应该<strong>保护和善待身边的动物，让每个种群的动物都保持一定的数量，让它们能自然繁衍</strong>；而不是平时不去保护，等到它们快要灭绝了才把它们当"国宝"去保护，这样的行为必然会造成<strong>不可挽回的损失</strong>。
+          </div></div>
+          <div class="arow k"><div class="tag">考点</div><div class="abody"><span class="kao">图文转换 —— 标语／宣传画的含义解读</span>
+            答题结构：释关键词 + 揭示警示（呼吁）。</div></div>
+          <div class="arow k"><div class="tag">解题思路</div><div class="abody">
+            <ol class="step">
+              <li><b>释词</b>：先解释"国宝"在句中的所指——数量极少、濒临灭绝而被重点保护的动物（如大熊猫）。</li>
+              <li><b>析句</b>：句子的潜台词是"如果<strong>所有</strong>动物都成了'国宝'，那就意味着它们都已濒临灭绝"。"都成为"是反向的警示，不是美好的祝愿。</li>
+              <li><b>明旨</b>：落到行动上——保护要<b>提前、常态化</b>，让各种群保持一定数量、能自然繁衍，而不是事后补救；否则会造成不可挽回的损失。</li>
+            </ol>
+          </div></div>
+          <div class="arow y"><div class="tag">易错点</div><div class="abody">
+            <ul>
+              <li>只答"我们要保护动物"，未解释"国宝"的含义，丢掉关键词理解分。</li>
+              <li>把标语理解成"希望动物都成为国宝"（正面祝愿），完全读反。</li>
+              <li>答成"保护大熊猫"，把范围缩小到一种动物，忽略"所有的动物"。</li>
+            </ul>
+          </div></div>
+          <div class="arow w"><div class="tag">校对</div><div class="abody">
+            <strong>小题序号重复：</strong>本大题两问的序号<strong>均为"(1)"</strong>，第二问按顺序应为"<strong>(2)</strong>"。原卷如此，未作修改，请对照纸质卷核实。
+          </div></div>
+        </div>
+      </article>
+
+      <!-- ===== Q6 ===== -->
+      <article class="q" id="q6" data-id="q6">
+        <div class="q-head">
+          <div class="q-num">06</div>
+          <div class="q-tag">材料阅读</div>
+          <div class="q-type">理解分析 · 诗句对应 · 图表填空</div>
+          <label class="master"><input type="checkbox" data-master="q6"> 已掌握</label>
+        </div>
+
+        <div class="stem"><p><b>6．阅读下面的材料，完成问题。</b></p></div>
+
+        <div class="mat">
+          <h5>材料一</h5>
+          <p>中国地大物博，各地的地理、气候、物产、风俗习惯都具特色，饮食也呈现独特的风格。如鲁菜的香醇、川菜的麻辣、粤菜的鲜香等。</p>
+          <p>中国饮食尤其讲究"食材质鲜"，注重食材的天然味道和营养价值，烹饪过程中注重食材的合理搭配，利用多种烹调方法，如炒、爆、煎、炸等，以达到色、香、味、形俱佳的效果。这既增强了口感，又最大限度地保留了食材的营养成分。</p>
+          <p>中国人饮食按季节变化来调配，如冬天进补汤醇厚，多煲汤暖身，夏天讲究清淡爽口，多凉拌冷拼。</p>
+          <p>饮食不仅是一种生存需求，也是一种社交活动。在家庭聚餐、庆祝节日等重要场合，人们通过餐桌上的礼仪来表达友谊、团结、礼貌和尊重。</p>
+          <p>中国饮食文化凝聚着中国人的勤劳和智慧，也反映出人们的生活方式和中国社会的变迁。千百年来，食材、烹饪技艺等多种元素相互融合，不断丰富着中国饮食文化。</p>
+          <p>中国饮食文化在世界范围内也产生了广泛影响，越来越多的外国人了解并爱上了中国美食，很多外国人来到中国做"<span class="chk">美食宣导</span>"。在新的时代，中国饮食文化需要创造性转化、融合性发展和创新性传播，从而在世界舞台上更具魅力。</p>
+          <span class="src">（摘编自《中国饮食文化》）</span>
+        </div>
+
+        <div class="mat">
+          <h5>材料二</h5>
+          <p>不同的食物在与舌尖的碰撞之中，会产生一种味觉刺激与感受，这种感受便被称为"味"。从某种程度来说，中国人对饮食的追求本质上是对"味"的追求。从酸甜、咸香到麻辣、香脆，即使是同一种食材在中国厨师的手中也能千变万化出多种味道，红烧、糖醋、清蒸……这种在"味"上的追求与创新成就，正是中国美食的独特名片之一。</p>
+          <p>在中国饮食文化中，味，是多元的滋味交融。如果说，<span class="chk">茹毛饮血</span>只是人类之初为满足生存需求而产生的最原始的饮食行为，那么当调味品进入生活时，人类才<strong>逐渐</strong>享受到食物带来的真正愉悦。众多调料的创制与融合，让中国味道在酸、甘、苦、咸之上推陈出新。<span class="chk">如咸鲜可口</span>的"椒盐蟹"、麻辣鲜香的"水煮肉片"，都充分吸收了多种调料的精髓，层次丰富<span class="chk">分明于一体</span>。</p>
+          <span class="src">（摘编自《中国饮食的味觉艺术》）</span>
+        </div>
+
+        <div class="mat">
+          <h5>材料三</h5>
+          <p>张骞通西域，将物产引入中原而<span class="chk">成了交流</span>。<span class="chk">此带出</span>太史公司马迁称之为"凿空"，而张骞"凿空"西域的同时，也带来了一种"<span class="chk">普通</span>"的后续，<span class="chk">伴格晋政权</span>，经贸的往来与文化传播，物产在汉唐丝绸之路的辉煌进程中得到交流。中国本土的丝、纸、<span class="chk">儒释</span>等传到西域，现在被誉为"果中王子"的葡萄、石榴、胡椒、胡萝卜等传到中原，孜然、茴香、胡椒等香料也一并改变了古代中国菜的味觉记忆。</p>
+          <p>多元文化中智慧碰撞，带来了食材及食材处理的贯通。食物的交流，本质也是文化的开放与融合，我们从中看到的不仅是物种的传播、资源的丰富，更是文化的交流、文明的互鉴。</p>
+        </div>
+
+        <div class="mat" style="border-color:var(--accent)">
+          <h5 style="color:var(--accent)">校对 · 原卷瑕疵（本大题材料）</h5>
+          <p style="text-indent:0;font-family:var(--sans);font-size:13.5px;line-height:1.95">
+            材料二、材料三多处文字扫描辨识不清或疑有讹误，已用<span class="chk">虚线</span>标出，<strong>未作静默修改</strong>：<br>
+            · 材料二"<span class="chk">茹毛饮血</span>"处扫描辨识为"周毛饮食"，据答案页引文还原为"茹毛饮血"（答案页明确引用此四字）。<br>
+            · 材料二"<span class="chk">如咸鲜可口</span>的'椒盐蟹'"处四字形容词扫描辨识不清（作"殷祖轩则"），暂按可通之意录入，<strong>用字请对照纸质卷</strong>。<br>
+            · 材料二末句"<span class="chk">层次丰富分明于一体</span>"语义不畅，疑为"层次丰富，分明而融为一体"之类。<br>
+            · 材料三首句"<span class="chk">成了交流</span>"、"<span class="chk">此带出</span>"、"<span class="chk">普通</span>"的后续、"<span class="chk">伴格晋政权</span>"、"<span class="chk">儒释</span>"等处，均疑有脱字或讹字（如"此行被太史公司马迁称之为'凿空'"），请对照纸质卷核实。
+          </p>
+        </div>
+
+        <!-- (1) -->
+        <div style="margin-top:24px">
+          <p class="stem" style="margin-bottom:10px"><b>（1）下列对材料内容的理解和分析，不正确的一项是（　　）</b></p>
+          <ul class="opts">
+            <li><b>A</b><span>凝聚着中国人民勤劳和智慧的饮食文化，反映着人们生活方式和中国社会的变迁。</span></li>
+            <li><b>B</b><span>同一种食材在中国厨师手中能千变万化出多种味道，体现中国人在饮食上对"味"的追求。</span></li>
+            <li><b>C</b><span>调味品的出现，让人类从最原始的为生存而饮食，直接进入到享受食物的阶段。</span></li>
+            <li><b>D</b><span>孜然等香料传入后，改变了古代中国菜的味道，对中国菜的发展产生了影响。</span></li>
+          </ul>
+        </div>
+        <button class="ans-btn" aria-expanded="false"><span>显示答案与解析（6-1）</span><span class="chev">▼</span></button>
+        <div class="ans">
+          <div class="arow s"><div class="tag">参考答案</div><div class="abody"><span class="big">C</span>
+            答案页原表述："ABD正确。C有误，材料二说：'如果说，<strong>茹毛饮血</strong>只是人类之初为满足生存需求……当调味品进入生活时，人类才<strong>逐渐</strong>享受到食物带来的真正愉悦。'选项中'<strong>直接进入</strong>'表述绝对，不符合原文'逐渐'的过程性描述，因此错误。故选：C。"</div></div>
+          <div class="arow k"><div class="tag">考点</div><div class="abody"><span class="kao">信息比对 —— 绝对化表述（以偏概全／程度失当）</span>
+            常见陷阱词：直接、必然、唯一、完全、已经、所有。</div></div>
+          <div class="arow k"><div class="tag">解题思路</div><div class="abody">
+            <ol class="step">
+              <li>把选项<b>回原文定位</b>。A 对应材料一"中国饮食文化凝聚着中国人的勤劳和智慧，也反映出人们的生活方式和中国社会的变迁"，一致。</li>
+              <li>B 对应材料二"同一种食材在中国厨师的手中也能千变万化出多种味道……对'味'的追求"，一致。</li>
+              <li>D 对应材料三"孜然、茴香、胡椒等香料也一并改变了古代中国菜的味觉记忆"，一致。</li>
+              <li>C 项把原文"<strong>逐渐</strong>享受到"改为"<strong>直接</strong>进入"，把一个渐进过程说成一步到位，属于<strong>程度／时态失当</strong>，故错误。</li>
+            </ol>
+          </div></div>
+          <div class="arow y"><div class="tag">易错点</div><div class="abody">
+            <ul>
+              <li>只比对"意思差不多"，忽略"逐渐／直接"这一过程性差异——这是说明类文本最典型的失分点。</li>
+              <li>误选 D：认为"孜然"只改变了味道，谈不上"对中国菜的发展产生影响"，其实"味觉记忆"的改变正是影响的体现。</li>
+            </ul>
+          </div></div>
+        </div>
+
+        <!-- (2) -->
+        <div style="margin-top:24px">
+          <p class="stem" style="margin-bottom:10px"><b>（2）下列诗句，可体现材料三"物产在汉唐丝绸之路的辉煌进程中得到交流"的一项是（　　）</b></p>
+          <ul class="opts">
+            <li><b>A</b><span>长江绕郭知鱼美，好竹连山觉笋香。</span></li>
+            <li><b>B</b><span>胡麻饼样学京都，面脆油香新出炉。</span></li>
+            <li><b>C</b><span>蒌蒿满地芦芽短，正是河豚欲上时。</span></li>
+            <li><b>D</b><span><span class="chk">桂江踔鲫如松江</span>，绝似松江一尺鳞。</span></li>
+          </ul>
+        </div>
+        <button class="ans-btn" aria-expanded="false"><span>显示答案与解析（6-2）</span><span class="chev">▼</span></button>
+        <div class="ans">
+          <div class="arow s"><div class="tag">参考答案</div><div class="abody"><span class="big">B</span>"胡麻饼样学京都，面脆油香新出炉。"</div></div>
+          <div class="arow k"><div class="tag">考点</div><div class="abody"><span class="kao">诗句理解 + 材料信息对应（外来物产／丝路交流）</span>
+            关键识别词："胡""番""洋"等常指外来物种。</div></div>
+          <div class="arow k"><div class="tag">解题思路</div><div class="abody">
+            <ol class="step">
+              <li>先明确材料三的话题：<strong>张骞通西域→丝绸之路→物种与食物流通</strong>（葡萄、石榴、胡椒、胡萝卜、孜然等传入中原）。</li>
+              <li>再逐项找"外来物产"：A 长江鱼、笋；C 蒌蒿、芦芽、河豚；D 桂江／松江之鲫，<strong>均为本土物产</strong>。</li>
+              <li>B 项"<strong>胡麻饼</strong>"之"胡麻"即芝麻，由西域传入；"学京都"亦见饮食技艺的传播交流，正合"物产在丝绸之路中得到交流"。</li>
+            </ol>
+          </div></div>
+          <div class="arow y"><div class="tag">易错点</div><div class="abody">
+            <ul>
+              <li>只凭"写美食"选诗，未抓住"<strong>胡</strong>"字所指的外来属性。</li>
+              <li>误以为 A 项"长江绕郭"写外地物产，其实写的是黄州（今湖北）本地风物。</li>
+            </ul>
+          </div></div>
+          <div class="arow w"><div class="tag">校对</div><div class="abody">
+            <strong>诗句出处：</strong>"胡麻饼样学京都，面脆油香新出炉"出自<strong>白居易《寄胡饼与杨万州》</strong>；"蒌蒿满地芦芽短，正是河豚欲上时"出自<strong>苏轼《惠崇春江晚景》</strong>；"长江绕郭知鱼美，好竹连山觉笋香"出自<strong>苏轼《初到黄州》</strong>。因本稿生成环境<strong>无法联网核实</strong>，出处请再行核对。<br>
+            另：D 项"<span class="chk">桂江踔鲫如松江</span>"一句用字扫描辨识不清（"踔"字疑误），请对照纸质卷。
+          </div></div>
+        </div>
+
+        <!-- (3) -->
+        <div style="margin-top:24px">
+          <p class="stem"><b>（3）根据材料一，概括中国饮食的特点，完成下图。</b></p>
+          <div class="fig" style="max-width:560px">
+            <svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="中国饮食特点结构图">
+              <defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+                <path d="M0,0 L9,4.5 L0,9 z" fill="#B0382B"/></marker></defs>
+              <ellipse cx="92" cy="60" rx="72" ry="34" fill="none" stroke="#B0382B" stroke-width="1.8"/>
+              <ellipse cx="248" cy="60" rx="72" ry="34" fill="none" stroke="#B0382B" stroke-width="1.8"/>
+              <ellipse cx="404" cy="60" rx="72" ry="34" fill="none" stroke="#B0382B" stroke-width="1.8"/>
+              <ellipse cx="486" cy="176" rx="62" ry="34" fill="none" stroke="#2B4459" stroke-width="1.8"/>
+              <text x="92" y="68" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="26" font-weight="700" fill="#B0382B">①</text>
+              <text x="248" y="68" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="26" font-weight="700" fill="#B0382B">②</text>
+              <text x="404" y="68" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="26" font-weight="700" fill="#B0382B">③</text>
+              <text x="486" y="182" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="17" font-weight="700" fill="#2B4459">讲究饮食礼仪</text>
+              <line x1="92" y1="96" x2="238" y2="188" stroke="#B0382B" stroke-width="1.6" marker-end="url(#ar)"/>
+              <line x1="248" y1="96" x2="272" y2="188" stroke="#B0382B" stroke-width="1.6" marker-end="url(#ar)"/>
+              <line x1="404" y1="96" x2="308" y2="188" stroke="#B0382B" stroke-width="1.6" marker-end="url(#ar)"/>
+              <line x1="486" y1="212" x2="322" y2="216" stroke="#2B4459" stroke-width="1.6" marker-end="url(#ar)"/>
+              <rect x="196" y="188" width="128" height="58" rx="29" fill="none" stroke="#1D1A15" stroke-width="2.2"/>
+              <text x="260" y="225" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="24" font-weight="900" fill="#1D1A15">中国饮食</text>
+            </svg>
+            <figcaption>图 2 · 中国饮食特点结构图（依原卷图表重绘，①②③为待填空格）</figcaption>
+          </div>
+        </div>
+        <button class="ans-btn" aria-expanded="false"><span>显示答案与解析（6-3）</span><span class="chev">▼</span></button>
+        <div class="ans">
+          <div class="arow s"><div class="tag">参考答案</div><div class="abody">
+            <table>
+              <tr><th style="width:80px">序号</th><th>答案要点（据材料一）</th></tr>
+              <tr><td class="c">①</td><td><strong>以味为先（注重食材）</strong>——讲究"食材质鲜"，注重食材的天然味道和营养价值，追求<strong>色、香、味、形俱佳</strong>。</td></tr>
+              <tr><td class="c">②</td><td><strong>讲究时令（按季节调配）</strong>——冬天进补、煲汤暖身；夏天清淡爽口、凉拌冷拼。</td></tr>
+              <tr><td class="c">③</td><td><strong>风味多样，各地各具特色</strong>——如鲁菜的香醇、川菜的麻辣、粤菜的鲜香等。</td></tr>
+              <tr><td class="c">＋</td><td><strong>讲究饮食礼仪</strong>（题干已给）——通过餐桌礼仪表达友谊、团结、礼貌和尊重。</td></tr>
+            </table>
+          </div></div>
+          <div class="arow k"><div class="tag">考点</div><div class="abody"><span class="kao">信息筛选与图表填充（分层概括）</span>
+            要求：每个空的答案必须能在材料中找到对应句，且字数、结构尽量一致。</div></div>
+          <div class="arow k"><div class="tag">解题思路</div><div class="abody">
+            <ol class="step">
+              <li>先看图表已给项"<strong>讲究饮食礼仪</strong>"——四字、动宾结构，作为仿写格式的参照。</li>
+              <li>回到材料一逐段提炼：第 2 段讲"<strong>食材质鲜／以味为先</strong>"，第 3 段讲"<strong>按季节变化调配</strong>"，第 1 段讲"<strong>各地风味各具特色</strong>"。</li>
+              <li>把三段要点压缩成与"讲究饮食礼仪"结构相近的短语，分别填入①②③。</li>
+            </ol>
+          </div></div>
+          <div class="arow y"><div class="tag">易错点</div><div class="abody">
+            <ul>
+              <li>把答案写成整句（如"中国人饮食按季节变化来调配，如冬天……"），不符合图表的短语格式。</li>
+              <li>漏掉"各地风味各具特色"，或与"以味为先"合并，导致三点变两点。</li>
+              <li>照抄材料中的举例（鲁菜、川菜、粤菜）而不提炼共性。</li>
+            </ul>
+          </div></div>
+          <div class="arow w"><div class="tag">校对</div><div class="abody">
+            原卷图表为<strong>四个并列椭圆（①②③＋"讲究饮食礼仪"）指向中心"中国饮食"</strong>，其中①②③为空格待填；扫描件中箭头与文字排布略有模糊，已按可辨认结构重绘，请对照纸质卷核实图形形态。
+          </div></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================= SECTION 3 ================= -->
+    <section class="sec" id="sec3">
+      <div class="sec-head">
+        <div class="no">Ⅲ</div>
+        <h3>文言文阅读</h3>
+        <div class="en">Classical Chinese</div>
+      </div>
+
+      <article class="q" id="q7" data-id="q7">
+        <div class="q-head">
+          <div class="q-num">07</div>
+          <div class="q-tag">对比阅读</div>
+          <div class="q-type">词语 · 虚词 · 内容 · 断句 · 翻译 · 比较</div>
+          <label class="master"><input type="checkbox" data-master="q7"> 已掌握</label>
+        </div>
+
+        <div class="stem"><p><b>7．阅读下面文言文，完成问题。</b></p></div>
+
+        <div class="mat">
+          <h5>［甲］课内 · 蒲松龄《狼》</h5>
+          <p>屠惧，投以骨。一狼得骨止，一狼仍从。复投之，后狼止而前狼又至。骨已尽矣，而两狼之并驱如故。</p>
+          <p>屠大窘，恐前后受其敌。顾野有麦场，场主积薪其中，苫蔽成丘。屠乃奔倚其下，弛担持刀。狼不敢前，眈眈相向。</p>
+          <p>少时，一狼径去，其一犬坐于前。久之，目似瞑，意暇甚。屠暴起，<span class="chk">（　）</span>以刀劈狼首，又数刀毙之。方欲行，转视积薪后，一狼洞其中，意将隧入以攻其后也。身已半入，止露尻尾。屠自后断其股，亦毙之。<span class="chk">（　）</span>乃悟前狼假寐，盖以诱敌。</p>
+          <p>狼亦黠矣，而顷刻两毙，禽兽之变诈几何哉？止增笑耳。</p>
+          <span class="src">（选自蒲松龄《狼》）</span>
+        </div>
+
+        <div class="mat">
+          <h5>［乙］课外 · 沈起凤《谐铎》</h5>
+          <p>沂州山峻险，故多猛虎。故事①，猎户捕虎，辄为虎伤。有<span class="chk">焦奇</span>者，沂人也，素勇健，知沂岭多虎，日徒步入山，遇虎徒手将虎搏之，负以归，如是为常。</p>
+          <p>富家翁，钦其勇，设筵款之。<span class="chk">焦</span>于座上，自述其平生搏虎状，容色骄矜，意气自得。座有一<span class="chk">猎</span>，貌奇丑，腿汗淋漓满座上。主人曰："邻家孽畜，可厌！"<span class="chk">恨②又未多</span>，<span class="chk">猎</span>又来矣。焦急起，<span class="chk">（　）</span>奋力举拳击之<span class="chk">（　）</span>，<span class="chk">鹿上各碎</span>……而猫已跃登<span class="chk">崖顶</span>，咆哮怒视。<span class="chk">焦惫</span>更怒，作欲扑攫状，而猫嗥然一声，曳尾徐行，过邻墙而去。<span class="chk">焦惫</span>无计可施，唯瞠目呆望而已。主人抚掌大笑，<span class="chk">焦惫</span>十分惭愧而逃。</p>
+          <p>夫能缚虎而不能缚猫，<span class="chk">难道真是对付强悍就勇敢，对付弱小的敌人就胆怯吗？只不过是力量、对手的情况不相匹配耳。</span></p>
+          <span class="src">（选自沈起凤《谐铎》）</span>
+          <p style="text-indent:0;font-family:var(--sans);font-size:13px;line-height:1.9;color:var(--muted)">
+            【注释】①故事：旧例，惯例。②<span class="chk">恨（shà）：然</span>；③亡何：没过多久。④<span class="chk">鹿上各碎</span>：指筵席上的肉食和果品菜食。（注释文字依扫描件录入）
+          </p>
+        </div>
+
+        <div class="mat" style="border-color:var(--accent)">
+          <h5 style="color:var(--accent)">校对 · 原卷瑕疵（乙文）</h5>
+          <p style="text-indent:0;font-family:var(--sans);font-size:13.5px;line-height:1.95">
+            乙文扫描件问题较多，均以<span class="chk">虚线</span>标出，<strong>未作静默修改</strong>：<br>
+            ① 人名前后不一：作<span class="chk">"焦奇"</span>，又作<span class="chk">"焦惫"</span>；答案页译文统一作<strong>"焦奇"</strong>。<br>
+            ② "座有一<span class="chk">猎</span>""<span class="chk">猎</span>又来矣"中的"猎"，据上下文与译文应为"<strong>猫</strong>"。<br>
+            ③ 末句原卷为<strong>白话表述</strong>，而答案页解析引用的是文言"<strong>岂能缚虎而不能缚猫？岂分量不相若耳</strong>"，两者不一致。<br>
+            ④ 注释②"<span class="chk">恨（shà）：然</span>"文意不通，疑为"倏然／忽然"之类；"<span class="chk">鹿上各碎</span>"疑为"桌上各碎"之类。<br>
+            ⑤ 断句题中的"<span class="chk">橱裂尽裂</span>"，答案页译作"窗棂也都被打裂了"，字面与译文不对应，疑有讹字。<br>
+            ⑥ 翻译句②扫描辨识为"<span class="chk">听者神色自变，而焦惫气自雄</span>"，答案页译作"听的人都吓变了脸色，可是焦奇神情意气十分威猛"，<strong>请对照纸质卷核实原句用字</strong>。<br>
+            ⑦ 甲文两处括号为<strong>虚词填空</strong>（对应第(2)小问），位置据扫描件录入，具体请核。
+          </p>
+        </div>
+
+        <!-- (1) -->
+        <div style="margin-top:26px">
+          <p class="stem" style="margin-bottom:10px"><b>（1）下列对文中加点词语的理解，不正确的一项是（　　）</b></p>
+          <ul class="opts" style="grid-template-columns:1fr 1fr">
+            <li><b>A</b><span><span class="chk">乃</span>　<span class="chk">于</span></span></li>
+            <li><b>B</b><span><span class="chk">以</span>　<span class="chk">其</span>　<span class="chk">子</span></span></li>
+            <li><b>C</b><span><span class="chk">否</span>　<span class="chk">则</span></span></li>
+            <li><b>D</b><span><span class="chk">以</span>　<span class="chk">之</span>　<span class="chk">而</span></span></li>
+          </ul>
+        </div>
+        <button class="ans-btn" aria-expanded="false"><span>显示答案与解析（7-1）</span><span class="chev">▼</span></button>
+        <div class="ans">
+          <div class="arow s"><div class="tag">参考答案</div><div class="abody"><span class="big">B</span>
+            答案页原表述："ACD准确。B有误，'<strong>恐前后受其敌</strong>'，<strong>敌：动词，攻击</strong>，不是名词'敌人'。故选：B。"</div></div>
+          <div class="arow k"><div class="tag">考点</div><div class="abody"><span class="kao">文言实词 —— 词类活用／古今异义</span>
+            判断标准：必须放回原句，按上下文确定词性与词义。</div></div>
+          <div class="arow k"><div class="tag">解题思路</div><div class="abody">
+            <ol class="step">
+              <li>"恐前后受其<strong>敌</strong>"——"受……敌"即"受到（它们的）攻击"，"敌"处在谓语位置，是<strong>动词，攻击</strong>。</li>
+              <li>若解为名词"敌人"，则"受其敌"变成"受到它们的敌人"，句意不通。</li>
+              <li>其余三项释义与句意相合（答案页称 ACD 准确），故选 B。</li>
+            </ol>
+          </div></div>
+          <div class="arow y"><div class="tag">易错点</div><div class="abody">
+            <ul>
+              <li><strong>以今律古</strong>：用现代常用义"敌人"套古文，是最主要的失分原因。</li>
+              <li>同类词可一并记忆：<b>敌</b>（攻击）、<b>洞</b>（打洞）、<b>隧</b>（从通道）、<b>犬</b>（像狗一样）、<b>前</b>（上前）。</li>
+            </ul>
+          </div></div>
+          <div class="arow w"><div class="tag">校对</div><div class="abody">
+            <strong>该题选项排印辨识度极低：</strong>扫描件中 A–D 各项只余零散字样（"乃/于""以/其/子""否/则""以/之/而"），无法完整还原"加点词—释义"的对照内容。答案页明确指出 <strong>B 项涉及"恐前后受其敌"的"敌"字</strong>，其余三项正确。请对照纸质卷逐字核对选项文本。
+          </div></div>
+        </div>
+
+        <!-- (2) -->
+        <div style="margin-top:24px">
+          <p class="stem" style="margin-bottom:10px"><b>（2）依次填入甲、乙文括号内的词语，正确的一项是（　　）</b></p>
+          <ul class="opts" style="grid-template-columns:1fr 1fr">
+            <li><b>A</b><span><span class="chk">乃　之　于</span></span></li>
+            <li><b>B</b><span><span class="chk">以　其　子</span></span></li>
+            <li><b>C</b><span><span class="chk">否　则</span></span></li>
+            <li><b>D</b><span><strong>以　之　而</strong></span></li>
+          </ul>
+        </div>
+        <button class="ans-btn" aria-expanded="false"><span>显示答案与解析（7-2）</span><span class="chev">▼</span></button>
+        <div class="ans">
+          <div class="arow s"><div class="tag">参考答案</div><div class="abody"><span class="big">D</span>依序填"<strong>以</strong>""<strong>之</strong>""<strong>而</strong>"。</div></div>
+          <div class="arow k"><div class="tag">考点</div><div class="abody"><span class="kao">文言虚词 —— 以、之、而的意义和用法</span>
+            三个高频虚词的典型用法：以（介词／表目的"用来"）、之（代词／助词）、而（表转折"却"）。</div></div>
+          <div class="arow k"><div class="tag">解题思路</div><div class="abody">
+            <ol class="step">
+              <li><b>甲文"盖以诱敌"</b>：填"<strong>以</strong>"，表目的，相当于"用来"——假装睡觉是用来诱惑敌人的。</li>
+              <li><b>乙文"奋力举拳击之"</b>：填"<strong>之</strong>"，<strong>代词</strong>，代所击之物，即用拳掌击打它。</li>
+              <li><b>乙文"能缚虎而不能缚猫"</b>：填"<strong>而</strong>"，表<strong>转折</strong>，相当于"却"。</li>
+              <li>三空依次为"以""之""而"，选 D。</li>
+            </ol>
+          </div></div>
+          <div class="arow y"><div class="tag">易错点</div><div class="abody">
+            <ul>
+              <li>"以"的用法混淆：作介词（"投以骨"＝把骨头扔给）、作连词表目的（"盖以诱敌"＝用来诱敌）、作动词（"以为"）。需依语境判断。</li>
+              <li>"之"的指代对象判断错误（代狼？代猫？代事？），必须回到动作发出者与承受者上判断。</li>
+              <li>"而"的五种常见关系（并列、承接、转折、修饰、因果）易混，此处由"能……不能……"的对照可判定为转折。</li>
+            </ul>
+          </div></div>
+          <div class="arow w"><div class="tag">校对</div><div class="abody">
+            ① 该题<strong>选项排印辨识度低</strong>，各选项字数不等（A、B、D 三项为 3 字，C 项为 2 字），扫描件无法完整还原，请对照纸质卷核实。<br>
+            ② 答案页称"之"为"<span class="chk">代词、代狼</span>"，但据文意"奋力举拳击之"所击为<strong>猫</strong>，"代狼"疑为答案页笔误。<br>
+            ③ 甲、乙文括号（虚词填空）在原卷中的具体位置，扫描件辨识不清，已按答案页所述用字标注，请核对。
+          </div></div>
+        </div>
+
+        <!-- (3) -->
+        <div style="margin-top:24px">
+          <p class="stem" style="margin-bottom:10px"><b>（3）下列对甲、乙两文相关内容的理解与分析，不正确的一项是（　　）</b></p>
+          <ul class="opts">
+            <li><b>A</b><span>甲文主要运用动作、神态描写来刻画屠户和狼的形象，呈现出双方的矛盾和斗争。</span></li>
+            <li><b>B</b><span>甲文中屠户面对狼的追击，从"惧"到"暴起"，体现了他从害怕到反抗的转变。</span></li>
+            <li><b>C</b><span>乙文着重写<span class="chk">焦奇</span>缚虎<span class="chk">打猫</span>的经历，详写了他在筵席上缚猫而不得的狼狈。</span></li>
+            <li><b>D</b><span>乙文中<span class="chk">焦奇</span>能缚住老虎却缚不住小猫，根源在于他面对小敌时内心怯懦、技艺生疏。</span></li>
+          </ul>
+        </div>
+        <button class="ans-btn" aria-expanded="false"><span>显示答案与解析（7-3）</span><span class="chev">▼</span></button>
+        <div class="ans">
+          <div class="arow s"><div class="tag">参考答案</div><div class="abody"><span class="big">D</span>
+            答案页原表述："ABC准确。D有误，原文'<strong>岂能缚虎而不能缚猫？岂分量不相若耳</strong>'，意思不是内心怯懦、技艺生疏，而是<strong>对手特点不一样，力量方式不相匹配</strong>。故选：D。"</div></div>
+          <div class="arow k"><div class="tag">考点</div><div class="abody"><span class="kao">文言文内容理解与分析 —— 观点与原文是否相符</span>
+            常见错因：因果错置、以偏概全、无中生有、拔高评价。</div></div>
+          <div class="arow k"><div class="tag">解题思路</div><div class="abody">
+            <ol class="step">
+              <li>A 项：甲文"投以骨""奔倚其下，弛担持刀""暴起，以刀劈狼首""自后断其股"等为动作描写，"眈眈相向""目似瞑，意暇甚"为神态描写，判断正确。</li>
+              <li>B 项："惧—大窘—暴起"正是屠户由怯到勇的心理与行动转变，正确。</li>
+              <li>C 项：乙文以"缚虎"之易反衬"缚猫"之难，详写筵席上的狼狈场面，正确。</li>
+              <li>D 项：文末点明原因——<strong>并非怯懦或技拙，而是对手特点不同、力量与方式不相匹配</strong>（猛虎正面搏斗、体型大，可用蛮力；小猫身形灵活、飘忽迅速，须变换方法）。D 项因果错置，故错误。</li>
+            </ol>
+          </div></div>
+          <div class="arow y"><div class="tag">易错点</div><div class="abody">
+            <ul>
+              <li>受常识干扰，认为"打不过猫＝胆小"，忽略文末的议论句。</li>
+              <li>漏读结尾议论，只据叙事部分推断人物性格。</li>
+            </ul>
+          </div></div>
+        </div>
+
+        <!-- (4) -->
+        <div style="margin-top:24px">
+          <p class="stem" style="margin-bottom:10px"><b>（4）下列对乙文画线句断句正确的一项是（　　）</b></p>
+          <ul class="opts">
+            <li><b>A</b><span><span class="chk">焦惫</span>又逐击/之/<span class="chk">橱裂尽裂</span></span></li>
+            <li><b>B</b><span><span class="chk">焦惫</span>/又逐击之/<span class="chk">橱裂尽裂</span></span></li>
+            <li><b>C</b><span><span class="chk">焦惫</span>又/逐击之/<span class="chk">橱裂尽裂</span></span></li>
+            <li><b>D</b><span><span class="chk">焦惫</span>/又逐击/之<span class="chk">橱裂尽裂</span></span></li>
+          </ul>
+        </div>
+        <button class="ans-btn" aria-expanded="false"><span>显示答案与解析（7-4）</span><span class="chev">▼</span></button>
+        <div class="ans">
+          <div class="arow s"><div class="tag">参考答案</div><div class="abody"><span class="big">B</span>焦惫／又逐击之／橱裂尽裂</div></div>
+          <div class="arow k"><div class="tag">考点</div><div class="abody"><span class="kao">文言断句 —— 主谓切分、动宾不可拆</span>
+            基本原则：先通读明意，再找主语、谓语、宾语的边界。</div></div>
+          <div class="arow k"><div class="tag">解题思路</div><div class="abody">
+            <ol class="step">
+              <li>译出句意：<strong>焦奇大怒，又过去打它，将窗子全部都打裂了</strong>。</li>
+              <li>"焦惫（焦奇）"是主语，其后应有停顿 → 排除 A、C。</li>
+              <li>"又逐击之"是连动谓语＋宾语，<strong>"之"作宾语属上，不可断到下句</strong> → 排除 D。</li>
+              <li>末四字为结果补语，单独成句，故为"焦惫／又逐击之／橱裂尽裂"，选 B。</li>
+            </ol>
+          </div></div>
+          <div class="arow y"><div class="tag">易错点</div><div class="abody">
+            <ul>
+              <li>把"之"断到下句（D 项），割裂动宾结构。</li>
+              <li>在"又"后停顿（C 项），把副词与它所修饰的动词拆开。</li>
+            </ul>
+          </div></div>
+          <div class="arow w"><div class="tag">校对</div><div class="abody">
+            画线句"<span class="chk">焦惫又逐击之，橱裂尽裂</span>"在本卷乙文正文中<strong>位置不明显</strong>（扫描件中该句夹于省略号处），且"<span class="chk">焦惫</span>"（人名前后不一）与"<span class="chk">橱裂尽裂</span>"（答案页译作"窗棂也都被打裂了"）字面与译文不对应，疑有讹字。请对照纸质卷核实画线句原文。
+          </div></div>
+        </div>
+
+        <!-- (5) 翻译 -->
+        <div style="margin-top:24px">
+          <p class="stem" style="margin-bottom:10px"><b>（5）用现代汉语翻译下面的句子。</b></p>
+          <p class="stem">① 乃悟前狼假寐，盖以诱敌。</p>
+          <p class="stem">② <span class="chk">听者神色自变，而焦惫气自雄</span>。</p>
+        </div>
+        <button class="ans-btn" aria-expanded="false"><span>显示答案与解析（7-5）</span><span class="chev">▼</span></button>
+        <div class="ans">
+          <div class="arow s"><div class="tag">参考答案</div><div class="abody">
+            <strong>①</strong>（屠户）才明白前面那只狼假装睡觉，原来是用来诱惑敌人的。<br>
+            <strong>②</strong>听的人都吓变了脸色，可是焦奇神情意气十分威猛。
+          </div></div>
+          <div class="arow k"><div class="tag">考点</div><div class="abody"><span class="kao">文言句子翻译 —— 重点实词 + 句式 + 补省略</span>
+            翻译三原则：字字落实（留、删、补、换、调、变），重点词必须译准。</div></div>
+          <div class="arow k"><div class="tag">解题思路</div><div class="abody">
+            <table>
+              <tr><th style="width:70px">句</th><th style="width:190px">重点词语</th><th>译法说明</th></tr>
+              <tr><td class="c">①</td><td><b>乃</b>：才<br><b>寐</b>：睡觉（假寐＝假装睡觉）<br><b>盖</b>：原来是（表推测）<br><b>以</b>：用来（表目的）<br><b>敌</b>：敌人</td>
+                <td>"乃"表时间上的承接，须译出"才"；"盖"是句首发语、表推测，译"原来是"；主语"屠户"承前省略，翻译时要<strong>补出</strong>。</td></tr>
+              <tr><td class="c">②</td><td><b>皆</b>：都<br><b>色变</b>（神色自变）：脸色改变<br><b>意气自雄</b>：神情意气十分威猛</td>
+                <td>"色"指脸色、神色，不可译成"颜色"；"自雄"是"自然显出雄壮气概"；"而"表转折，译"可是"。</td></tr>
+            </table>
+          </div></div>
+          <div class="arow y"><div class="tag">易错点</div><div class="abody">
+            <ul>
+              <li>"盖"误译为"盖子／大概盖住"；"乃"误译为"于是"而漏掉"才"的语气。</li>
+              <li>"假寐"误译为"睡着了"，漏掉"假"（假装）。</li>
+              <li>第②句把"色"译作"颜色"，把"意气自雄"漏译。</li>
+              <li>省略的主语（屠户／听者）未补出，句子读起来不完整。</li>
+            </ul>
+          </div></div>
+          <div class="arow w"><div class="tag">校对</div><div class="abody">
+            第②句原卷文字扫描辨识为"<span class="chk">听者神色自变，而焦惫气自雄</span>"，与答案页译文"听的人都吓变了脸色，可是焦奇神情意气十分威猛"的对应关系不甚严密（疑原句作"闻者皆失色，而焦意气自雄"之类）。答案页所列重点词亦有辨识不清处（"<span class="chk">都、部、皆</span>"）。<strong>请对照纸质卷核实原句用字与重点词</strong>。
+          </div></div>
+        </div>
+
+        <!-- (6) 比较 -->
+        <div style="margin-top:24px">
+          <p class="stem"><b>（6）勇敢无畏是屠户与焦奇的共同点，但是二人又有不同，请结合内容分析他们的不同之处。</b></p>
+        </div>
+        <button class="ans-btn" aria-expanded="false"><span>显示答案与解析（7-6）</span><span class="chev">▼</span></button>
+        <div class="ans">
+          <div class="arow s"><div class="tag">参考答案</div><div class="abody">
+            <table>
+              <tr><th style="width:110px">人物</th><th>不同之处</th></tr>
+              <tr><td class="c" style="font-size:16px">屠户</td>
+                <td>面对恶狼<strong>冷静机智</strong>：观察形势、看清狼的诡计（假寐诱敌、洞其中以攻其后），<strong>抓住时机主动出击</strong>，果断勇敢，<strong>有勇有谋</strong>，善于审时度势、随机应变。</td></tr>
+              <tr><td class="c" style="font-size:16px">焦奇</td>
+                <td>擅长徒手对付<strong>体型大、正面搏斗</strong>的猛虎；但面对<strong>身形灵活、飘忽迅速</strong>的小猫，不懂变换方法，<strong>只知蛮力</strong>，无计可施，<strong>勇猛有余、灵变不足</strong>，不根据对象特点采取合适方法。</td></tr>
+            </table>
+          </div></div>
+          <div class="arow k"><div class="tag">考点</div><div class="abody"><span class="kao">比较阅读 —— 人物形象异同分析</span>
+            答题结构：先同后异；每一点都要"观点 + 文中依据"。</div></div>
+          <div class="arow k"><div class="tag">解题思路</div><div class="abody">
+            <ol class="step">
+              <li>题目已给"共同点（勇敢无畏）"，只需答<strong>不同点</strong>，不必重复共同点。</li>
+              <li>分别从两个维度找差异：<b>智谋</b>（屠户有谋 vs 焦奇无谋）与<b>应变</b>（屠户随机应变 vs 焦奇只用蛮力）。</li>
+              <li>各配一处文本依据：屠户——"暴起，以刀劈狼首""自后断其股""乃悟前狼假寐，盖以诱敌"；焦奇——"奋力举拳击之""又逐击之""无计可施，唯瞠目呆望"。</li>
+              <li>最后可用一两句点明差异的根源：对手特点不同，方法须相应变化。</li>
+            </ol>
+          </div></div>
+          <div class="arow y"><div class="tag">易错点</div><div class="abody">
+            <ul>
+              <li>只答共同点（都勇敢），题目问的是"不同之处"。</li>
+              <li>只写结论（"屠户聪明、焦奇笨"），不引原文作依据，扣分。</li>
+              <li>把焦奇的失败归结为"胆小"，与文末议论相悖。</li>
+            </ul>
+          </div></div>
+        </div>
+
+        <!-- 重点词语解析 + 逐句对照 -->
+        <div style="margin-top:38px">
+          <div class="sec-head" style="border-bottom-width:1px;margin-bottom:18px">
+            <div class="no" style="font-size:26px">附</div>
+            <h3 style="font-size:19px">［甲］《狼》· 重点词语解析</h3>
+            <div class="en">Glossary · Text A</div>
+          </div>
+          <table>
+            <tr><th style="width:110px">词语</th><th style="width:110px">读音／词性</th><th>释义</th></tr>
+            <tr><td class="c" style="font-size:17px">敌</td><td>dí · 动词</td><td>攻击。"恐前后受其敌"＝担心前后受到它们的攻击。</td></tr>
+            <tr><td class="c" style="font-size:17px">顾</td><td>gù · 动词</td><td>看，视，往旁边看。"顾野有麦场"。</td></tr>
+            <tr><td class="c" style="font-size:17px">苫蔽</td><td>shàn bì</td><td>覆盖，遮蔽。"苫蔽成丘"＝覆盖成小山一样。</td></tr>
+            <tr><td class="c" style="font-size:17px">弛</td><td>chí · 动词</td><td>解除，卸下。"弛担持刀"＝放下担子拿起刀。</td></tr>
+            <tr><td class="c" style="font-size:17px">眈眈</td><td>dān dān</td><td>注视的样子。"眈眈相向"。</td></tr>
+            <tr><td class="c" style="font-size:17px">犬坐</td><td>名词作状语</td><td>像狗似的蹲坐。"其一犬坐于前"。</td></tr>
+            <tr><td class="c" style="font-size:17px">瞑</td><td>míng · 动词</td><td>闭眼。"目似瞑"。</td></tr>
+            <tr><td class="c" style="font-size:17px">暇</td><td>xiá · 形容词</td><td>从容，悠闲。"意暇甚"＝神情很悠闲。</td></tr>
+            <tr><td class="c" style="font-size:17px">暴</td><td>bào · 副词</td><td>突然。"屠暴起"。</td></tr>
+            <tr><td class="c" style="font-size:17px">洞</td><td>名词作动词</td><td>打洞。"一狼洞其中"。</td></tr>
+            <tr><td class="c" style="font-size:17px">隧</td><td>名词作状语</td><td>从通道。"意将隧入"＝想从通道进去。</td></tr>
+            <tr><td class="c" style="font-size:17px">尻</td><td>kāo · 名词</td><td>屁股。"止露尻尾"。</td></tr>
+            <tr><td class="c" style="font-size:17px">股</td><td>gǔ · 名词</td><td>大腿。"屠自后断其股"（古今异义）。</td></tr>
+            <tr><td class="c" style="font-size:17px">寐</td><td>mèi · 动词</td><td>睡觉。假寐＝假装睡觉。</td></tr>
+            <tr><td class="c" style="font-size:17px">盖</td><td>gài · 助词</td><td>表示推测，原来是。"盖以诱敌"。</td></tr>
+            <tr><td class="c" style="font-size:17px">黠</td><td>xiá · 形容词</td><td>狡猾。"狼亦黠矣"。</td></tr>
+            <tr><td class="c" style="font-size:17px">几何</td><td>疑问代词</td><td>多少。"禽兽之变诈几何哉"。</td></tr>
+            <tr><td class="c" style="font-size:17px">止</td><td>zhǐ · 副词</td><td>只，仅。"止增笑耳"。</td></tr>
+          </table>
+        </div>
+
+        <div class="par-wrap">
+          <div class="par-bar"><b>［甲］全文翻译</b><span>原文 / 译文 · 逐句对照</span></div>
+          <div class="row"><div class="zh"><span class="num">S-01</span>屠惧，投以骨。</div><div class="yi"><span class="num">译</span>屠户害怕了，把骨头扔给狼。</div></div>
+          <div class="row"><div class="zh"><span class="num">S-02</span>一狼得骨止，一狼仍从。</div><div class="yi"><span class="num">译</span>一只狼得到骨头停下，另一只狼仍然跟从。</div></div>
+          <div class="row"><div class="zh"><span class="num">S-03</span>复投之，后狼止而前狼又至。</div><div class="yi"><span class="num">译</span>（屠户）再把骨头投过去，后得到骨头的狼停下，先前那只狼又到了。</div></div>
+          <div class="row"><div class="zh"><span class="num">S-04</span>骨已尽矣，而两狼之并驱如故。</div><div class="yi"><span class="num">译</span>骨头已经扔完了，可是两只狼像原来一样一起追赶。</div></div>
+          <div class="row"><div class="zh"><span class="num">S-05</span>屠大窘，恐前后受其敌。</div><div class="yi"><span class="num">译</span>屠户非常困窘，担心前后受到它们的攻击。</div></div>
+          <div class="row"><div class="zh"><span class="num">S-06</span>顾野有麦场，场主积薪其中，苫蔽成丘。</div><div class="yi"><span class="num">译</span>往旁边看，野地里有麦场，场主把柴草堆积在中间，覆盖成小山一样。</div></div>
+          <div class="row"><div class="zh"><span class="num">S-07</span>屠乃奔倚其下，弛担持刀。</div><div class="yi"><span class="num">译</span>屠户就跑过去倚靠在柴草堆下，放下担子拿起刀。</div></div>
+          <div class="row"><div class="zh"><span class="num">S-08</span>狼不敢前，眈眈相向。</div><div class="yi"><span class="num">译</span>狼不敢上前，瞪眼朝着屠户。</div></div>
+          <div class="row"><div class="zh"><span class="num">S-09</span>少时，一狼径去，其一犬坐于前。</div><div class="yi"><span class="num">译</span>一会儿，一只狼径直走开，另一只像狗似的蹲坐在前面。</div></div>
+          <div class="row"><div class="zh"><span class="num">S-10</span>久之，目似瞑，意暇甚。</div><div class="yi"><span class="num">译</span>时间长了，（那只狼）眼睛好像闭上了，神情很悠闲。</div></div>
+          <div class="row"><div class="zh"><span class="num">S-11</span>屠暴起，以刀劈狼首，又数刀毙之。</div><div class="yi"><span class="num">译</span>屠户突然跳起来，用刀劈狼的头，又连砍几刀把狼杀死。</div></div>
+          <div class="row"><div class="zh"><span class="num">S-12</span>方欲行，转视积薪后，一狼洞其中，意将隧入以攻其后也。</div><div class="yi"><span class="num">译</span>刚要走，转身看柴草堆后面，另一只狼在其中打洞，想要从通道进去来攻击屠户的背后。</div></div>
+          <div class="row"><div class="zh"><span class="num">S-13</span>身已半入，止露尻尾。</div><div class="yi"><span class="num">译</span>狼的身体已经进去一半，只露出屁股和尾巴。</div></div>
+          <div class="row"><div class="zh"><span class="num">S-14</span>屠自后断其股，亦毙之。</div><div class="yi"><span class="num">译</span>屠户从后面砍断狼的大腿，也杀死了它。</div></div>
+          <div class="row"><div class="zh"><span class="num">S-15</span>乃悟前狼假寐，盖以诱敌。</div><div class="yi"><span class="num">译</span>（屠户）才明白前面那只狼假装睡觉，原来是用来诱惑敌人的。</div></div>
+          <div class="row"><div class="zh"><span class="num">S-16</span>狼亦黠矣，而顷刻两毙，禽兽之变诈几何哉？止增笑耳。</div><div class="yi"><span class="num">译</span>狼也真狡猾啊，可是一会儿两只狼都被杀死了，禽兽的诡诈手段能有多少啊？只是增加笑料罢了。</div></div>
+        </div>
+
+        <div style="margin-top:38px">
+          <div class="sec-head" style="border-bottom-width:1px;margin-bottom:18px">
+            <div class="no" style="font-size:26px">附</div>
+            <h3 style="font-size:19px">［乙］《谐铎》· 重点词语解析</h3>
+            <div class="en">Glossary · Text B</div>
+          </div>
+          <table>
+            <tr><th style="width:130px">词语</th><th style="width:120px">读音／词性</th><th>释义</th></tr>
+            <tr><td class="c" style="font-size:17px">故事①</td><td>名词</td><td>旧例，惯例。（原卷注释）</td></tr>
+            <tr><td class="c" style="font-size:17px">辄</td><td>zhé · 副词</td><td>总是，往往。"辄为虎伤"。</td></tr>
+            <tr><td class="c" style="font-size:17px">素</td><td>sù · 副词</td><td>一向，平素。"素勇健"。</td></tr>
+            <tr><td class="c" style="font-size:17px">负</td><td>fù · 动词</td><td>背（bēi）。"负以归"＝背着（老虎）回家。</td></tr>
+            <tr><td class="c" style="font-size:17px">款</td><td>kuǎn · 动词</td><td>款待，招待。"设筵款之"。</td></tr>
+            <tr><td class="c" style="font-size:17px">骄矜</td><td>jiāo jīn</td><td>骄傲自夸。"容色骄矜"。</td></tr>
+            <tr><td class="c" style="font-size:17px">意气自得</td><td>—</td><td>神情气概洋洋自得。</td></tr>
+            <tr><td class="c" style="font-size:17px">嗥</td><td>háo · 动词</td><td>（野兽）吼叫。"猫嗥然一声"。</td></tr>
+            <tr><td class="c" style="font-size:17px">曳尾</td><td>yè wěi</td><td>拖着尾巴。"曳尾徐行"。</td></tr>
+            <tr><td class="c" style="font-size:17px">攫</td><td>jué · 动词</td><td>用爪抓取。"作欲扑攫状"。</td></tr>
+            <tr><td class="c" style="font-size:17px">瞠目</td><td>chēng mù</td><td>瞪着眼睛。"唯瞠目呆望而已"。</td></tr>
+            <tr><td class="c" style="font-size:17px">抚掌</td><td>fǔ zhǎng</td><td>拍手。"主人抚掌大笑"。</td></tr>
+            <tr><td class="c" style="font-size:17px">逐</td><td>zhú · 动词</td><td>追击。"又逐击之"。</td></tr>
+            <tr><td class="c" style="font-size:17px">亡何③</td><td>wú hé</td><td>没过多久。（原卷注释）</td></tr>
+            <tr><td class="c" style="font-size:17px"><span class="chk">恨②</span></td><td><span class="chk">shà</span></td><td><span class="chk">原卷注释作"恨（shà）：然"，文意不通，疑为"倏然／忽然"之类，待核。</span></td></tr>
+            <tr><td class="c" style="font-size:17px"><span class="chk">鹿上各碎④</span></td><td>—</td><td><span class="chk">原卷注释："指筵席上的肉食和果品菜食"。字面疑为"桌上各碎"之类，待核。</span></td></tr>
+          </table>
+        </div>
+
+        <div class="par-wrap">
+          <div class="par-bar"><b>［乙］全文翻译</b><span>原文 / 译文 · 逐句对照</span></div>
+          <div class="row"><div class="zh"><span class="num">S-01</span>沂州山峻险，故多猛虎。</div><div class="yi"><span class="num">译</span>沂州山势险峻，所以有很多猛虎。</div></div>
+          <div class="row"><div class="zh"><span class="num">S-02</span>故事，猎户捕虎，辄为虎伤。</div><div class="yi"><span class="num">译</span>按照旧例，猎户捕虎，总是被虎伤害。</div></div>
+          <div class="row"><div class="zh"><span class="num">S-03</span>有焦奇者，沂人也，素勇健，知沂岭多虎，日徒步入山，遇虎徒手将虎搏之，负以归，如是为常。</div><div class="yi"><span class="num">译</span>有个叫焦奇的人，是沂州人，一向勇猛健壮。他知道沂岭老虎多，每天徒步进山，遇到老虎就徒手搏杀，背着老虎回家，像这样已是常事。</div></div>
+          <div class="row"><div class="zh"><span class="num">S-04</span>富家翁，钦其勇，设筵款之。</div><div class="yi"><span class="num">译</span>有位富家老翁钦佩他的勇武，摆设酒席款待他。</div></div>
+          <div class="row"><div class="zh"><span class="num">S-05</span>焦于座上，自述其平生搏虎状，容色骄矜，意气自得。</div><div class="yi"><span class="num">译</span>焦奇在酒席上，自述平生搏虎的情形，神色骄傲自夸，十分自豪。</div></div>
+          <div class="row"><div class="zh"><span class="num">S-06</span>座有一猫，貌奇丑，腿汗淋漓满座上。</div><div class="yi"><span class="num">译</span>忽然有一只猫，跳上筵席抢夺食物，汤汁酒水弄得满席都是。</div></div>
+          <div class="row"><div class="zh"><span class="num">S-07</span>主人曰："邻家孽畜，可厌！"亡何，猫又来矣。</div><div class="yi"><span class="num">译</span>主人说："邻家这只讨厌的畜生，真可恶！"喊过多次，猫又来了。</div></div>
+          <div class="row"><div class="zh"><span class="num">S-08</span>焦奇急起，奋力举拳击之，桌上各碎，而猫已跃登窗棂。</div><div class="yi"><span class="num">译</span>焦奇急忙起身，用力举起拳头打它，桌子上菜肴杯盘都被打碎，猫已经跳过窗棂躲在那儿了。</div></div>
+          <div class="row"><div class="zh"><span class="num">S-09</span>焦奇更怒，又逐击之，橱裂尽裂。</div><div class="yi"><span class="num">译</span>焦奇更加生气，又追过去打它，窗棂也都被打裂了。</div></div>
+          <div class="row"><div class="zh"><span class="num">S-10</span>猫一跃登屋角，怒目注视。</div><div class="yi"><span class="num">译</span>猫一跳登上屋角，怒目注视着他。</div></div>
+          <div class="row"><div class="zh"><span class="num">S-11</span>焦奇更怒，作欲扑攫状，而猫嗥然一声，曳尾徐行，过邻墙而去。</div><div class="yi"><span class="num">译</span>焦奇更怒，接着摆出搏斗的架势，而猫却猛然一声，拖着尾巴慢慢跑，越过邻居家的墙离开了。</div></div>
+          <div class="row"><div class="zh"><span class="num">S-12</span>焦奇无计可施，唯瞠目呆望而已。</div><div class="yi"><span class="num">译</span>焦奇一点办法也没有，只能对着邻居呆望罢了。</div></div>
+          <div class="row"><div class="zh"><span class="num">S-13</span>主人抚掌大笑，焦奇十分惭愧而逃。</div><div class="yi"><span class="num">译</span>主人拍手大笑，焦奇十分惭愧地离开了。</div></div>
+          <div class="row"><div class="zh"><span class="num">S-14</span><span class="chk">夫能缚虎而不能缚猫，难道真是对付强悍就勇敢，对付弱小的敌人就胆怯吗？只不过是力量、对手的情况不相匹配耳。</span>（原卷末句）</div><div class="yi"><span class="num">译</span>能缚住虎却不能缚住猫，难道真是对付强悍就勇敢、对付弱小就胆怯吗？只不过是力量与对手的特点不相匹配罢了。（答案页解析引作文言："岂能缚虎而不能缚猫？岂分量不相若耳"，请对照纸质卷核实）</div></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================= SECTION 4 ================= -->
+    <section class="sec" id="sec4">
+      <div class="sec-head">
+        <div class="no">Ⅳ</div>
+        <h3>综合性学习</h3>
+        <div class="en">Integrated Practice</div>
+      </div>
+
+      <article class="q" id="q8" data-id="q8">
+        <div class="q-head">
+          <div class="q-num">08</div>
+          <div class="q-tag">综合实践</div>
+          <div class="q-type">活动设计 · 图文解说 · 应用文写作</div>
+          <label class="master"><input type="checkbox" data-master="q8"> 已掌握</label>
+        </div>
+
+        <div class="stem">
+          <p><b>8．郑州某校七年级（3）班开展"保护野生动物家园"综合实践活动，请你参与其中。</b></p>
+        </div>
+
+        <div style="margin-top:20px">
+          <p class="stem"><b>（1）请仿照活动一，再设计两个活动形式。</b></p>
+          <p class="stem" style="margin-left:1.5em">活动一：调查野生动物生存现状</p>
+          <p class="stem" style="margin-left:1.5em">活动二：____________________</p>
+          <p class="stem" style="margin-left:1.5em">活动三：____________________</p>
+        </div>
+        <button class="ans-btn" aria-expanded="false"><span>显示答案与解析（8-1）</span><span class="chev">▼</span></button>
+        <div class="ans">
+          <div class="arow s"><div class="tag">参考答案</div><div class="abody">
+            示例：<strong>举办"保护野生动物"演讲比赛</strong>；<strong>设计"保护野生动物"主题手抄报</strong>。<br>
+            （其他符合题意的答案亦可，如：举办保护野生动物知识竞赛、制作保护野生动物宣传展板等）
+          </div></div>
+          <div class="arow k"><div class="tag">考点</div><div class="abody"><span class="kao">活动设计 —— 仿写（结构一致 + 紧扣主题）</span>
+            先分析示例的语法结构，再按同一结构另拟。</div></div>
+          <div class="arow k"><div class="tag">解题思路</div><div class="abody">
+            <ol class="step">
+              <li>分析示例"调查野生动物生存现状"＝<strong>动词 + 偏正短语（宾语）</strong>，整体是动宾结构，主题落在"野生动物"上。</li>
+              <li>按"动宾短语"另拟两项，动词可用"举办／设计／制作／开展／征集"等。</li>
+              <li>核对：<strong>结构一致</strong>（动宾）、<strong>主题一致</strong>（保护野生动物家园）、<strong>可操作</strong>（能在班级活动中实施）。</li>
+            </ol>
+          </div></div>
+          <div class="arow y"><div class="tag">易错点</div><div class="abody">
+            <ul>
+              <li>写成句子（"我们要保护野生动物"），与示例的短语结构不一致。</li>
+              <li>活动内容偏离主题（如"举办运动会"）。</li>
+              <li>两项活动内容重复（"宣传保护野生动物"与"普及保护野生动物知识"实质相同）。</li>
+            </ul>
+          </div></div>
+        </div>
+
+        <div style="margin-top:24px">
+          <p class="stem"><b>（2）如图是联合国生物多样性大会会标图案，请你对这个图案的构成及寓意进行简单的解说。</b></p>
+          <div class="fig" style="max-width:420px">
+            <svg viewBox="0 0 420 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="联合国生物多样性大会会标示意图">
+              <defs>
+                <linearGradient id="wd" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#3E7C6B"/><stop offset="1" stop-color="#2A4E63"/>
+                </linearGradient>
+              </defs>
+              <!-- water drop / seed -->
+              <path d="M210 26 C210 26 322 148 322 232 C322 302 271 352 210 352 C149 352 98 302 98 232 C98 148 210 26 210 26 Z"
+                    fill="none" stroke="url(#wd)" stroke-width="7"/>
+              <!-- inner elements -->
+              <g stroke="#2A4E63" stroke-width="3" fill="none" stroke-linecap="round">
+                <!-- waves -->
+                <path d="M132 300 q22 -16 44 0 t44 0 t44 0"/>
+                <path d="M132 318 q22 -16 44 0 t44 0 t44 0" opacity="0.6"/>
+                <!-- mountains -->
+                <path d="M126 268 l40 -46 30 34 26 -30 46 42"/>
+                <!-- plum blossom -->
+                <g transform="translate(268,132)">
+                  <circle cx="0" cy="-17" r="12"/><circle cx="16" cy="-5" r="12"/>
+                  <circle cx="10" cy="14" r="12"/><circle cx="-10" cy="14" r="12"/>
+                  <circle cx="-16" cy="-5" r="12"/><circle cx="0" cy="0" r="6" fill="#B0382B" stroke="none"/>
+                </g>
+                <!-- panda -->
+                <g transform="translate(126,142)">
+                  <ellipse cx="0" cy="8" rx="26" ry="23" fill="#F5F1E8"/>
+                  <circle cx="-19" cy="-11" r="10" fill="#2A4E63"/><circle cx="19" cy="-11" r="10" fill="#2A4E63"/>
+                  <ellipse cx="-10" cy="6" rx="7" ry="9" fill="#2A4E63"/><ellipse cx="10" cy="6" rx="7" ry="9" fill="#2A4E63"/>
+                  <ellipse cx="0" cy="19" rx="5" ry="4" fill="#2A4E63"/>
+                </g>
+                <!-- girl -->
+                <g transform="translate(196,152)">
+                  <circle cx="0" cy="-16" r="12" fill="#F5F1E8"/>
+                  <path d="M-22 24 q22 -34 44 0 z" fill="#F5F1E8"/>
+                  <path d="M-22 24 q22 -34 44 0" />
+                  <path d="M-14 -2 q14 -12 28 0"/>
+                </g>
+                <!-- butterfly -->
+                <g transform="translate(256,222)">
+                  <path d="M0 0 q-26 -22 -30 -2 q-4 20 30 4"/>
+                  <path d="M0 0 q26 -22 30 -2 q4 20 -30 4"/>
+                  <line x1="0" y1="-8" x2="0" y2="10"/>
+                </g>
+              </g>
+              <!-- seal -->
+              <rect x="272" y="316" width="76" height="52" fill="#B0382B"/>
+              <text x="310" y="338" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="15" fill="#fff">中国昆明</text>
+              <text x="310" y="358" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="15" fill="#fff">印记</text>
+            </svg>
+            <figcaption>图 3 · 联合国生物多样性大会会标（内嵌 SVG 矢量示意图；原卷为会标图案，位图无法原样嵌入）</figcaption>
+          </div>
+        </div>
+        <button class="ans-btn" aria-expanded="false"><span>显示答案与解析（8-2）</span><span class="chev">▼</span></button>
+        <div class="ans">
+          <div class="arow s"><div class="tag">参考答案</div><div class="abody">
+            <span class="kao">构成</span>
+            会标的设计融合了云南的民族工艺和传统文化，整体造型充满张力和活力，富于记忆点，又紧扣主题。会标以不同元素组成一滴"<strong>水滴</strong>"，也是一粒"<strong>种子</strong>"的形状；水滴中包含<strong>身着民族服装的小女孩、大熊猫、孔雀、蝴蝶、梅花、浪花</strong>等元素，采用<strong>剪纸艺术</strong>做底。会标右下角有印章"<strong>中国昆明印记</strong>"。会标运用<strong>回形纹</strong>的艺术设计语言，由山水田林、花鸟虫鱼等符号组成。
+            <br><br>
+            <span class="kao">寓意</span>
+            "水滴"意味着<strong>水是生命之源，是万物之水</strong>；上述元素反映了<strong>生物多样性和文化多样性</strong>，表达出"生物多样性公约"的 2050 年愿景——<strong>人与自然和谐共生，全球共建生态文明</strong>的愿望。印章既标明了本届大会的举办地，也展示了独具特色的<strong>中国印章文化</strong>。作为中国古老的文字，甲骨文渊源流长，一步步推动着中华文明乃至人类文明的进步，向世界讲述东方文明古老的历史和内涵。
+          </div></div>
+          <div class="arow k"><div class="tag">考点</div><div class="abody"><span class="kao">图文转换 —— 徽标解说（构成 + 寓意）</span>
+            规范答题顺序：整体构图 → 具体元素 → 象征寓意 → 主题升华。</div></div>
+          <div class="arow k"><div class="tag">解题思路</div><div class="abody">
+            <ol class="step">
+              <li><b>看外形</b>：整体轮廓是什么？（水滴／种子）先说整体。</li>
+              <li><b>数元素</b>：逐一列举内部图形（小女孩、大熊猫、孔雀、蝴蝶、梅花、浪花、印章、回形纹），不要遗漏。</li>
+              <li><b>解寓意</b>：每个元素对应一个象征（水＝生命之源；多样元素＝生物与文化多样性；印章＝举办地与中国印章文化；回形纹／甲骨文＝东方文明）。</li>
+              <li><b>扣主题</b>：落到"人与自然和谐共生、全球共建生态文明"的大会愿景上。</li>
+            </ol>
+          </div></div>
+          <div class="arow y"><div class="tag">易错点</div><div class="abody">
+            <ul>
+              <li>只描述图案"有哪些东西"，不讲寓意。</li>
+              <li>漏掉右下角的<strong>印章</strong>信息（举办地＋印章文化），这是重要得分点。</li>
+              <li>脱离"生物多样性"主题，泛泛而谈"图案很好看"。</li>
+            </ul>
+          </div></div>
+        </div>
+
+        <div style="margin-top:24px">
+          <p class="stem"><b>（<span class="chk">2</span>）班委会准备于 10 月 26 日上午 8 时在学校报告厅举办一次"野生动物调查报告会"，请你以班委会的名义写一份请柬邀请本班学生家长参加。</b></p>
+        </div>
+        <button class="ans-btn" aria-expanded="false"><span>显示答案与解析（8-3）</span><span class="chev">▼</span></button>
+        <div class="ans">
+          <div class="arow s"><div class="tag">参考答案</div><div class="abody">
+            <span class="kao">格式要点</span>
+            ① 标题居中写"<strong>请柬</strong>"（或"请帖"）；② 称呼<strong>顶格</strong>写被邀请人姓名及称谓；③ 正文另起一行、<strong>空两格</strong>，交代活动内容、时间、地点；④ 结尾写"<strong>敬请光临</strong>""此致 敬礼"等；⑤ <strong>署名</strong>（邀请者）与<strong>日期</strong>右下方。
+            <br><br>
+            <span class="kao">示例</span>
+          </div></div>
+          <div class="arow"><div class="tag">请柬范文</div><div class="abody">
+            <div style="border:1px solid var(--line-2);padding:26px 30px;border-radius:3px;background:var(--paper-2);font-family:var(--serif);line-height:2.3">
+              <div style="text-align:center;font-size:22px;letter-spacing:.6em;margin-bottom:18px">请　柬</div>
+              <div>尊敬的家长：</div>
+              <div style="text-indent:2em">您好！</div>
+              <div style="text-indent:2em">我班开展了一次保护野生动物调查活动，兹定于 <strong>2026 年 10 月 28 日上午 8 时</strong>，在学校<strong>报告厅</strong>举办一次"<strong>野生动物调查报告会</strong>"活动，敬请光临。</div>
+              <div style="text-align:right;margin-top:22px">此致</div>
+              <div style="text-align:right">敬礼</div>
+              <div style="text-align:right;margin-top:16px">七年级（3）班班委会</div>
+              <div style="text-align:right">2026 年 10 月 23 日</div>
+            </div>
+          </div></div>
+          <div class="arow y"><div class="tag">易错点</div><div class="abody">
+            <ul>
+              <li>漏写标题、落款或日期；称呼未顶格；正文未空两格。</li>
+              <li>把"请柬"写成"通知""邀请信"，格式与语气不符。</li>
+              <li>漏掉时间、地点、活动名称三要素中的任一项。</li>
+            </ul>
+          </div></div>
+          <div class="arow w"><div class="tag">校对</div><div class="abody">
+            <strong>① 小题序号重复：</strong>本大题三问的序号为<strong>(1)(2)(2)</strong>，第三问按顺序应为"<strong>(3)</strong>"。<br>
+            <strong>② 时间不一致：</strong>题干写"<strong>10 月 26 日</strong>"，答案页范文写"<strong>2026 年 10 月 28 日</strong>"，落款日期"<strong>2026 年 10 月 23 日</strong>"。三者需统一，<strong>应以题干的 10 月 26 日为准</strong>，请对照纸质卷核实。
+          </div></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================= SECTION 5 ================= -->
+    <section class="sec" id="sec5">
+      <div class="sec-head">
+        <div class="no">Ⅴ</div>
+        <h3>研学活动</h3>
+        <div class="en">Study Trip</div>
+      </div>
+
+      <article class="q" id="q9" data-id="q9">
+        <div class="q-head">
+          <div class="q-num">09</div>
+          <div class="q-tag">语言运用</div>
+          <div class="q-type">谜语 · 口语表达 · 宣传语</div>
+          <label class="master"><input type="checkbox" data-master="q9"> 已掌握</label>
+        </div>
+
+        <div class="stem">
+          <p><b>9．七年级（1）班开展以"亲近动物，保护动物"为主题的研学活动，请你参与其中。</b></p>
+        </div>
+
+        <div style="margin-top:20px">
+          <p class="stem"><b>（1）活动开始前，班长以两句关于动物的谜语作为开场白，请你写出谜底。</b></p>
+          <p class="stem" style="margin-left:1.5em">头上红冠不用裁，满身雪白走将来。平生不敢轻言语，一叫千门万户开。________</p>
+          <p class="stem" style="margin-left:1.5em">不论平地与山尖，无限风光尽被占。采得百花成蜜后，为谁辛苦为谁甜？________</p>
+        </div>
+        <button class="ans-btn" aria-expanded="false"><span>显示答案与解析（9-1）</span><span class="chev">▼</span></button>
+        <div class="ans">
+          <div class="arow s"><div class="tag">参考答案</div><div class="abody"><span class="big">公鸡　蜜蜂</span></div></div>
+          <div class="arow k"><div class="tag">考点</div><div class="abody"><span class="kao">谜语猜解 —— 抓特征词；兼考诗句理解</span></div></div>
+          <div class="arow k"><div class="tag">解题思路</div><div class="abody">
+            <ol class="step">
+              <li><b>第一首</b>：抓"红冠不用裁""满身雪白""一叫千门万户开"三个特征——红冠、白羽、清晨打鸣报晓，指向<strong>公鸡</strong>。</li>
+              <li><b>第二首</b>：抓"平地与山尖""采得百花成蜜"两个特征——飞遍各地采花酿蜜，指向<strong>蜜蜂</strong>；末句"为谁辛苦为谁甜"突出其<strong>辛勤劳作、无私奉献</strong>。</li>
+            </ol>
+          </div></div>
+          <div class="arow y"><div class="tag">易错点</div><div class="abody">
+            <ul>
+              <li>第一首猜"白鹤／天鹅"（只看"雪白"），忽略"红冠""一叫千门万户开"。</li>
+              <li>第二首猜"蝴蝶"（只看"无限风光"），忽略"采得百花成蜜"。</li>
+            </ul>
+          </div></div>
+          <div class="arow w"><div class="tag">校对</div><div class="abody">
+            <strong>诗句出处（补充核对）：</strong>第一首为<strong>唐寅《画鸡》</strong>；第二首为<strong>罗隐《蜂》</strong>。因本稿生成环境<strong>无法联网核实</strong>，请再行核对出处与文字（如"满身雪白"一作"满身雪白"）。
+          </div></div>
+        </div>
+
+        <div style="margin-top:24px">
+          <p class="stem"><b>（2）小语来到动物园，拍摄了一张大熊猫的照片，请你结合图片及自己的积累，以大熊猫的口吻写一段自我介绍。</b></p>
+          <div class="fig" style="max-width:360px">
+            <svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="大熊猫照片示意图">
+              <defs>
+                <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#8FAE7E"/><stop offset="1" stop-color="#5E7A52"/>
+                </linearGradient>
+              </defs>
+              <rect width="360" height="300" fill="url(#bg2)"/>
+              <ellipse cx="180" cy="286" rx="170" ry="34" fill="#4B6442"/>
+              <!-- bamboo -->
+              <g stroke="#3F6B3A" stroke-width="11" stroke-linecap="round" opacity="0.85">
+                <line x1="42" y1="300" x2="30" y2="42"/><line x1="72" y1="300" x2="72" y2="20"/>
+                <line x1="322" y1="300" x2="336" y2="52"/>
+              </g>
+              <g fill="#6FA45C" opacity="0.9">
+                <ellipse cx="20" cy="86" rx="30" ry="9" transform="rotate(-28 20 86)"/>
+                <ellipse cx="56" cy="118" rx="30" ry="9" transform="rotate(22 56 118)"/>
+                <ellipse cx="102" cy="62" rx="30" ry="9" transform="rotate(18 102 62)"/>
+                <ellipse cx="342" cy="112" rx="30" ry="9" transform="rotate(-22 342 112)"/>
+              </g>
+              <!-- panda body -->
+              <ellipse cx="182" cy="232" rx="86" ry="66" fill="#F7F4EC"/>
+              <ellipse cx="122" cy="212" rx="30" ry="52" fill="#1D211E" transform="rotate(16 122 212)"/>
+              <ellipse cx="242" cy="212" rx="30" ry="52" fill="#1D211E" transform="rotate(-16 242 212)"/>
+              <ellipse cx="146" cy="292" rx="26" ry="17" fill="#1D211E"/>
+              <ellipse cx="218" cy="292" rx="26" ry="17" fill="#1D211E"/>
+              <!-- head -->
+              <ellipse cx="182" cy="126" rx="72" ry="64" fill="#F7F4EC"/>
+              <circle cx="122" cy="80" r="27" fill="#1D211E"/><circle cx="242" cy="80" r="27" fill="#1D211E"/>
+              <ellipse cx="146" cy="124" rx="21" ry="26" fill="#1D211E" transform="rotate(-16 146 124)"/>
+              <ellipse cx="218" cy="124" rx="21" ry="26" fill="#1D211E" transform="rotate(16 218 124)"/>
+              <circle cx="148" cy="121" r="8" fill="#F7F4EC"/><circle cx="216" cy="121" r="8" fill="#F7F4EC"/>
+              <circle cx="149" cy="122" r="4" fill="#151815"/><circle cx="215" cy="122" r="4" fill="#151815"/>
+              <ellipse cx="182" cy="152" rx="15" ry="11" fill="#1D211E"/>
+              <path d="M166 172 q16 13 32 0" stroke="#1D211E" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+              <!-- bamboo in hand -->
+              <g transform="rotate(-18 262 240)">
+                <rect x="252" y="176" width="15" height="112" rx="7" fill="#7CB463"/>
+                <ellipse cx="260" cy="176" rx="26" ry="9" fill="#8FC874"/>
+              </g>
+            </svg>
+            <figcaption>图 4 · 大熊猫（内嵌 SVG 矢量示意图；原卷为大熊猫照片，位图无法原样嵌入）</figcaption>
+          </div>
+        </div>
+        <button class="ans-btn" aria-expanded="false"><span>显示答案与解析（9-2）</span><span class="chev">▼</span></button>
+        <div class="ans">
+          <div class="arow s"><div class="tag">参考答案</div><div class="abody">
+            <span class="kao">答题要求</span>
+            用<strong>第一人称</strong>"我"，结合大熊猫的<strong>外形（黑白毛色、圆滚滚）、习性（吃竹子、爱爬树）、身份（国宝）</strong>来写，语言<strong>生动、有情趣</strong>，可用拟人手法。
+            <br><br>
+            <span class="kao">答案页示例</span>
+            大家好！<span class="chk">我是人见人爱的团团</span>，黑白配色的毛茸茸外表是我的标志。每天<span class="chk">最热衷</span>于三件事：啃竹子、睡觉和打滚玩耍。别看我现在懒洋洋的，我的祖先可是"食肉者"呢！现在作为"国宝"，我住在有滑梯和秋千的豪华竹林别墅里，偶尔也上树练练"功夫"。
+          </div></div>
+          <div class="arow k"><div class="tag">考点</div><div class="abody"><span class="kao">口语交际／说明性文字 —— 人称转换与生动表达</span></div></div>
+          <div class="arow k"><div class="tag">解题思路</div><div class="abody">
+            <ol class="step">
+              <li><b>定人称</b>：题目要求"以大熊猫的口吻"，全文必须用第一人称"我"，不可写成第三人称说明。</li>
+              <li><b>抓特征</b>：从图片提取——黑白毛色、圆脸黑眼圈、体型圆滚、正在吃竹子；再补常识——爱吃竹子、会爬树、被称为"国宝"。</li>
+              <li><b>加趣味</b>：用拟人、口语化表达（"啃竹子""练练功夫"），符合"自我介绍"的场景。</li>
+            </ol>
+          </div></div>
+          <div class="arow y"><div class="tag">易错点</div><div class="abody">
+            <ul>
+              <li>人称错位：写成"大熊猫是我国的国宝，它……"。</li>
+              <li>只罗列外形数据，缺少"口吻"与情趣，读起来像说明文。</li>
+              <li>出现常识性错误（如"大熊猫吃肉不吃竹子"）。</li>
+            </ul>
+          </div></div>
+          <div class="arow w"><div class="tag">校对</div><div class="abody">
+            答案页示例首句扫描辨识为"<span class="chk">我先人从出生的团团</span>"，语义不通，据上下文应为"我是人见人爱的团团"之类；"<span class="chk">每天最喜于三件事</span>"疑为"每天最热衷于三件事"。<strong>请对照纸质卷核实示例原文用字</strong>。
+          </div></div>
+        </div>
+
+        <div style="margin-top:24px">
+          <p class="stem"><b>（3）小语去参观了其<span class="chk">基地</span>的鸟类栖息地后，深有感触，想写一则宣传语，呼吁大家保护珍稀鸟类，请参照示例，帮助写一则宣传语。</b></p>
+          <p class="stem" style="margin-left:1.5em">示例：我们守护鸟类，鸟类守护蓝天。携手护鸟，和谐共生。</p>
+        </div>
+        <button class="ans-btn" aria-expanded="false"><span>显示答案与解析（9-3）</span><span class="chev">▼</span></button>
+        <div class="ans">
+          <div class="arow s"><div class="tag">参考答案</div><div class="abody">
+            答案页示例：<strong>鸟儿是湿地的歌唱家，保护它们乐声永续，珍稀鸟类，需要你的声音！</strong><br>
+            其他示例：<strong>羽翼连生态，珍稀共未来。护鸟行动，守护生命音符。</strong>
+          </div></div>
+          <div class="arow k"><div class="tag">考点</div><div class="abody"><span class="kao">宣传语拟写 —— 主题鲜明 + 修辞 + 简洁有号召力</span>
+            常用手法：比喻、拟人、对偶、押韵。</div></div>
+          <div class="arow k"><div class="tag">解题思路</div><div class="abody">
+            <ol class="step">
+              <li><b>析示例</b>："我们守护鸟类，鸟类守护蓝天"——前后句<strong>顶真／回环</strong>，形成呼应；"携手护鸟，和谐共生"——四字短语收束，有号召力。</li>
+              <li><b>扣主题</b>：必须落在"<strong>保护珍稀鸟类</strong>"上，不可泛写"保护动物"。</li>
+              <li><b>巧表达</b>：用比喻或拟人（"歌唱家""生命音符"），句式整齐，读来上口，字数控制在 20 字左右。</li>
+            </ol>
+          </div></div>
+          <div class="arow y"><div class="tag">易错点</div><div class="abody">
+            <ul>
+              <li>写成一句普通口号（"请保护鸟类"），缺乏修辞与感染力。</li>
+              <li>主题跑偏为"保护环境""爱护大自然"，未落到"珍稀鸟类"。</li>
+              <li>字数过长、句式散乱，不符合"宣传语"的简洁要求。</li>
+            </ul>
+          </div></div>
+          <div class="arow w"><div class="tag">校对</div><div class="abody">
+            题干"<span class="chk">其基地的鸟类栖息地</span>"一语不通，疑为"<strong>某基地</strong>／<strong>其地</strong>／<strong>某湿地</strong>"之讹；答案页示例中亦有辨识不清处。请对照纸质卷核实。
+          </div></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================= PROOF LIST ================= -->
+    <section class="sec" id="proof">
+      <div class="sec-head">
+        <div class="no">校</div>
+        <h3>校对清单 · 原卷瑕疵一览</h3>
+        <div class="en">Proofreading Log</div>
+      </div>
+      <div class="proof">
+        <div class="proof-h">原卷瑕疵 · 请对照纸质卷逐条核实<span>共 12 条 · 均未静默修改</span></div>
+        <ol>
+          <li><b>题面与答案矛盾</b><span class="q-loc">第 1 题 C 项</span><br>答案称"成分残缺，应在句末加'的故事'"，但题面 C 项末尾已印有"的故事"。可能是题面漏印或答案表述有误。</li>
+          <li><b>解析与答案标号不符</b><span class="q-loc">第 4 题 (4)</span><br>解析指认第①句"句式杂糅"，结论却写"故选：C"（对应③）。按解析应选 <b>A</b>。同时"ABD正确"与"故选C"前后不一。</li>
+          <li><b>选项用字存疑</b><span class="q-loc">第 4 题 (3)</span><br>选项中的"<span class="chk">觉怡</span>"一词不见于常用词表，疑为讹字；且该空在语段中的具体位置难以确认。</li>
+          <li><b>语段文字辨识不清</b><span class="q-loc">第 4 题语段</span><br>"少年热爱的少轻气""晨光射朗而兼得梦望思梦"等处文意不畅，疑有讹字。</li>
+          <li><b>小题序号重复</b><span class="q-loc">第 5 题</span><br>两问序号均为"(1)"，第二问应为"(2)"。</li>
+          <li><b>选项争议</b><span class="q-loc">第 3 题 D 项</span><br>"但不能融入作者的情感，以免影响文章的真实感"表述不严谨；答案选 C 且未评价 D，试题选项可能不够严密。另答案页首句作"AB正确"，疑应为"ABD正确"。</li>
+          <li><b>材料文字讹误</b><span class="q-loc">第 6 题 材料二、三</span><br>"周毛饮食"应为"茹毛饮血"（答案页引文可证）；"殷祖轩则""层次丰富分明于一体""成了交流""此带出""伴格晋政权""儒释"等处疑有脱讹。</li>
+          <li><b>诗句用字与出处</b><span class="q-loc">第 6 题 (2)</span><br>D 项"桂江踔鲫如松江"中"踔"字疑误；各选项诗句出处因无法联网核实，建议再查。</li>
+          <li><b>选项排印辨识度低</b><span class="q-loc">第 7 题 (1)(2)</span><br>两小题的 A–D 选项在扫描件中仅余零散字样，无法完整还原；(2) 题各选项字数不等。答案分别为 B、D。</li>
+          <li><b>乙文人名与字词不一</b><span class="q-loc">第 7 题 乙文</span><br>"焦奇"与"焦惫"混用；"座有一猎／猎又来矣"中"猎"应为"猫"；"鹿上各碎""橱裂尽裂""恨（shà）：然"等疑有讹误；末句作白话，与答案页所引文言"岂能缚虎而不能缚猫？岂分量不相若耳"不一致。</li>
+          <li><b>小题序号跳号 + 时间不一致</b><span class="q-loc">第 8 题</span><br>三问序号为 (1)(2)(2)，第三问应为 (3)；题干时间"10 月 26 日"与答案范文"2026 年 10 月 28 日"、落款"2026 年 10 月 23 日"不一致。</li>
+          <li><b>题干与示例文字</b><span class="q-loc">第 9 题</span><br>题干"其基地的鸟类栖息地"语义不通；(2) 答案示例"我先人从出生的团团""每天最喜于三件事"疑为讹字。诗句出处（唐寅《画鸡》、罗隐《蜂》）因无法联网核实，请再查。</li>
+        </ol>
+      </div>
+
+      <div class="notice" style="margin-top:26px">
+        <span class="lg">插图说明</span>
+        本卷共 4 处插图：<b>图 1</b> 野生动物保护宣传海报（第 5 题材料三）、<b>图 2</b> 中国饮食特点结构图（第 6 题第 3 问）、<b>图 3</b> 联合国生物多样性大会会标（第 8 题第 2 问）、<b>图 4</b> 大熊猫照片（第 9 题第 2 问）。<br>
+        原卷扫描位图无法原样嵌入，均已替换为<b>内嵌 SVG 矢量示意图</b>（无外链、双击即开、断网可用），图注中已逐一标明。图 2 为按原卷结构重绘的填空图，图形形态请对照纸质卷核实。
+      </div>
+    </section>
+
+    <div class="foot">
+      <div>14周语文培优题 · 全卷精解</div>
+      <div>文档1（试题 2 页）＋ 文档2（答案 1 页）</div>
+      <div>进度存储 · localStorage · key = wk14yw-*</div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var PREFIX = 'wk14yw';
+  var store = {
+    get: function(k, d){
+      try { var v = localStorage.getItem(PREFIX + '-' + k); return v === null ? d : JSON.parse(v); }
+      catch(e){ return d; }
+    },
+    set: function(k, v){
+      try { localStorage.setItem(PREFIX + '-' + k, JSON.stringify(v)); } catch(e){}
+    },
+    del: function(k){ try { localStorage.removeItem(PREFIX + '-' + k); } catch(e){} }
+  };
+
+  /* ---------- Theme ---------- */
+  var btnTheme = document.getElementById('btnTheme');
+  var savedTheme = store.get('theme', null);
+  if(savedTheme){ document.documentElement.setAttribute('data-theme', savedTheme); }
+  function syncThemeBtn(){
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    btnTheme.textContent = dark ? '浅色模式' : '深色模式';
+    btnTheme.classList.toggle('on', dark);
+  }
+  syncThemeBtn();
+  btnTheme.addEventListener('click', function(){
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var next = dark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    store.set('theme', next);
+    syncThemeBtn();
+  });
+
+  /* ---------- Answer toggles ---------- */
+  function setBtn(btn, open){
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var label = btn.querySelector('span');
+    if(label){
+      if(open){ label.dataset.closed = label.dataset.closed || label.textContent; label.textContent = '收起答案与解析'; }
+      else { label.textContent = label.dataset.closed || '显示答案与解析'; }
+    }
+  }
+  document.querySelectorAll('.ans-btn').forEach(function(btn){
+    var ans = btn.nextElementSibling;
+    btn.addEventListener('click', function(){
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      setBtn(btn, !open);
+      if(open){ ans.classList.remove('open'); }
+      else { ans.classList.add('open'); }
+    });
+  });
+
+  document.getElementById('btnExpand').addEventListener('click', function(){
+    document.querySelectorAll('.ans-btn').forEach(function(btn){
+      setBtn(btn, true);
+      btn.nextElementSibling.classList.add('open');
+    });
+  });
+  document.getElementById('btnCollapse').addEventListener('click', function(){
+    document.querySelectorAll('.ans-btn').forEach(function(btn){
+      setBtn(btn, false);
+      btn.nextElementSibling.classList.remove('open');
+    });
+  });
+
+  /* ---------- Translation toggle ---------- */
+  var btnTrans = document.getElementById('btnTrans');
+  var transHidden = store.get('trans-hidden', false);
+  function syncTrans(){
+    document.body.classList.toggle('hide-trans', transHidden);
+    btnTrans.textContent = transHidden ? '显示译文' : '隐藏译文';
+    btnTrans.classList.toggle('on', transHidden);
+  }
+  syncTrans();
+  btnTrans.addEventListener('click', function(){
+    transHidden = !transHidden;
+    store.set('trans-hidden', transHidden);
+    syncTrans();
+  });
+
+  /* ---------- Mastery progress ---------- */
+  var masters = Array.prototype.slice.call(document.querySelectorAll('[data-master]'));
+  var state = store.get('mastered', {});
+  masters.forEach(function(cb){
+    var id = cb.getAttribute('data-master');
+    if(state[id]){ cb.checked = true; }
+    cb.addEventListener('change', function(){
+      state[id] = cb.checked;
+      store.set('mastered', state);
+      updateProgress();
+    });
+  });
+  function updateProgress(){
+    var done = masters.filter(function(c){ return c.checked; }).length;
+    var total = masters.length;
+    document.getElementById('pText').textContent = done + ' / ' + total;
+    document.getElementById('pFill').style.width = (total ? (done / total * 100) : 0) + '%';
+  }
+  updateProgress();
+
+  document.getElementById('btnReset').addEventListener('click', function(){
+    if(!confirm('确定要清除本卷的掌握进度吗？')) return;
+    state = {};
+    store.del('mastered');
+    masters.forEach(function(c){ c.checked = false; });
+    updateProgress();
+  });
+
+  /* ---------- Scrollspy ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var map = {};
+  links.forEach(function(a){
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if(el){ map[id] = a; }
+  });
+  var targets = Object.keys(map).map(function(id){ return document.getElementById(id); });
+  var current = null;
+  function setActive(id){
+    if(current === id) return;
+    current = id;
+    links.forEach(function(a){ a.classList.remove('active'); });
+    if(map[id]){ map[id].classList.add('active'); }
+  }
+  if('IntersectionObserver' in window){
+    var visible = {};
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        visible[en.target.id] = en.isIntersecting ? en.intersectionRatio : 0;
+      });
+      var best = null, bestV = 0;
+      Object.keys(visible).forEach(function(k){
+        if(visible[k] > bestV){ bestV = visible[k]; best = k; }
+      });
+      if(best){ setActive(best); }
+    }, { rootMargin: '-96px 0px -55% 0px', threshold: [0, 0.15, 0.4, 0.8, 1] });
+    targets.forEach(function(t){ io.observe(t); });
+  }
+  setActive('top');
+
+  links.forEach(function(a){
+    a.addEventListener('click', function(){
+      setActive(a.getAttribute('href').slice(1));
+    });
+  });
+
+  /* ---------- Keyboard shortcuts ---------- */
+  document.addEventListener('keydown', function(e){
+    if(e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    if(e.key === 'e' || e.key === 'E'){ document.getElementById('btnExpand').click(); }
+    if(e.key === 'c' || e.key === 'C'){ document.getElementById('btnCollapse').click(); }
+    if(e.key === 't' || e.key === 'T'){ btnTheme.click(); }
+    if(e.key === 'v' || e.key === 'V'){ btnTrans.click(); }
+  });
+})();
+</script>
+</body>
+</html>
