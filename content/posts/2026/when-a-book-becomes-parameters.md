@@ -23,7 +23,7 @@ keywords:
 - 文明记忆
 slug: when-a-book-becomes-parameters
 cover:
-  image: ''
+  image: 'https://img.azlog.org/file/1798642230203_media-generation-16-9-ai-0-b7fcb149-e90e-4a96-9155-a07dc8cf4dd9.webp'
   alt: 当一本书变成参数之后
   caption: 当一本书变成参数之后
   relative: false
