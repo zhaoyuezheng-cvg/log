@@ -231,6 +231,68 @@
     .chapter-body{display:block!important}
     .qa{break-inside:avoid}
   }
+
+  /* ---------- 专题复习（精校加入） ---------- */
+  .toc-divider{
+    padding:8px 15px 5px;font-size:.76rem;font-weight:700;letter-spacing:.1em;
+    color:var(--gold);background:#fbf5e9;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);
+  }
+  .topic-chapter .ch-badge{
+    background:linear-gradient(150deg,#6e4c1e,#b98a2f);
+    font-size:.92rem;letter-spacing:.02em;
+  }
+  .topic-notes{
+    margin:12px 0 14px;padding:10px 14px;border-radius:10px;
+    background:#fbf3e1;border:1px solid #e6d1a3;font-size:.83rem;color:#6c5328;
+  }
+  .topic-notes ul{margin:4px 0 0 18px}
+  .topic-blk-title{
+    font-family:"Songti SC","Noto Serif SC",serif;
+    font-size:1rem;font-weight:700;color:var(--accent-dark);
+    margin:16px 0 8px;padding-left:10px;border-left:4px solid var(--gold);
+  }
+  .topic-blk-title:first-child{margin-top:6px}
+  .t-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:#fff}
+  .t-table{width:100%;border-collapse:collapse;font-size:.88rem;line-height:1.58;min-width:620px}
+  .t-table th{
+    background:linear-gradient(180deg,#f7ecd7,#efe0c2);color:#5a2016;
+    font-weight:700;padding:9px 10px;border:1px solid #dfd1b8;text-align:center;white-space:nowrap;
+  }
+  .t-table td{
+    padding:9px 11px;border:1px solid #e6dccb;vertical-align:top;white-space:pre-line;
+  }
+  .t-table td.t-group{
+    background:#f9ece9;color:var(--accent-dark);font-weight:700;text-align:center;vertical-align:middle;width:130px;
+  }
+  .t-table td.t-label{
+    background:#fbf6ec;color:#4a3728;font-weight:700;text-align:center;vertical-align:middle;width:106px;
+  }
+  .t-maskable{position:relative;transition:.18s}
+  .t-maskable.t-masked{cursor:pointer;user-select:none}
+  .t-maskable.t-masked > .t-val{filter:blur(6px);opacity:.26}
+  .t-maskable.t-masked::after{
+    content:"点击揭晓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-size:.8rem;font-weight:600;color:var(--accent);pointer-events:none;
+  }
+  .t-list{
+    margin:0;padding:12px 16px 12px 28px;border:1px solid var(--line);border-radius:10px;
+    background:#fffcf6;font-size:.9rem;line-height:1.68;
+  }
+  .t-list li{margin-bottom:6px}
+  .t-list li:last-child{margin-bottom:0}
+  .t-diagram{
+    border:1px solid var(--line);border-radius:10px;background:#fffdf9;
+    padding:14px 12px 10px;overflow-x:auto;
+  }
+  .t-diagram-cap{
+    text-align:center;font-family:"Songti SC",serif;font-weight:700;font-size:1rem;
+    color:var(--accent-dark);margin-top:8px;
+  }
+  @media print{
+    .t-maskable.t-masked > .t-val{filter:none!important;opacity:1!important}
+    .t-maskable.t-masked::after{display:none!important}
+  }
+
 </style>
 </head>
 <body>
@@ -732,7 +794,7 @@ function highlightText(el, kw) {
 function filterView() {
   const kw = searchInput.value.trim();
   const keyOnly = $('#keyFilter').classList.contains('active');
-  $$('.chapter').forEach(sec => {
+  $$('.chapter:not(.topic-chapter)').forEach(sec => {
     let shown = 0;
     sec.querySelectorAll('.qa').forEach(qa => {
       const isKey = qa.dataset.key === '1';
@@ -891,6 +953,178 @@ addEventListener('keydown', e => {
     if (e.key.toLowerCase() === 'n') $('#nextQ').click();
   }
 });
+
+/* ===================== 专题复习（一～四 · 精校版） ===================== */
+const TOPICS_DATA = [{"id": "topic1", "title": "专题复习一：四次侵华战争", "pageRef": "P43", "desc": "对比鸦片战争、第二次鸦片战争、甲午中日战争与八国联军侵华战争的原因、经过、结果、影响与失败根源。", "notes": ["规范所有时间范围连字符为中文“—”（如 1840—1842 年）。", "合并并整理原卷跨行断开的语句（“长江中下游地区”“民族危机大大加深”）。"], "blocks": [{"type": "table", "heading": "一、四次侵华战争对照表", "headers": ["对比项", "鸦片战争", "第二次鸦片战争", "甲午中日战争", "八国联军侵华战争"], "rows": [{"label": "根本原因", "cells": ["英国为了打开中国市场", "西方列强不满足既得利益，企图进一步打开中国市场。", "日本要侵略中国、称霸世界", "为了维护和扩大在华权益"]}, {"label": "直接原因", "cells": ["林则徐领导虎门销烟", "亚罗号事件和马神甫事件", "朝鲜发生东学党起义", "镇压义和团运动"]}, {"label": "时间", "cells": ["1840—1842 年", "1856—1860 年", "1894—1895 年", "1900—1901 年"]}, {"label": "经过", "cells": ["①侵略：英军封锁珠江口，后曾占领香港岛。\n②抗争：关天培在虎门炮台战死，葛云飞、王锡朋、郑国鸿在定海牺牲，陈化成在吴淞牺牲，海龄在镇江牺牲。", "①侵略：英军炮轰广州，挑起战争；英法联军火烧圆明园；俄国侵占中国北方大片领土。\n②抗争：略", "①侵略：日本袭击丰岛海面的清军运兵船；制造了旅顺大屠杀等。\n②抗争：左宝贵在平壤牺牲，致远舰邓世昌、经远舰林永升在黄海大战中牺牲，徐邦道在旅顺孤军迎敌，丁汝昌在威海卫战役中殉国。", "①侵略：八国联军攻占大沽炮台，后攻陷北京，大肆屠杀和劫掠。\n②抗争：义和团战士在廊坊阻击八国联军；在天津保卫战中，清军将领聂士成牺牲。"]}, {"label": "结果", "cells": ["清败，签订《南京条约》", "清败，签订《天津条约》《北京条约》", "清败，签订《马关条约》", "清败，签订《辛丑条约》"]}, {"label": "影响", "cells": ["鸦片战争改变了中国历史发展的进程，中国开始沦为半殖民地半封建社会，鸦片战争是中国近代史的开端。", "这使中国丧失更多主权，西方侵略势力由东南沿海一带深入长江中下游地区，中国的半殖民地化程度进一步加深。", "这使外国侵略势力深入中国腹地，中国的半殖民地化程度大大加深；引发了列强瓜分中国的狂潮，民族危机大大加深；客观上促进了民族资本主义发展。", "从此，清政府成为帝国主义列强统治中国的工具，中国完全陷入半殖民地半封建社会的深渊。"]}, {"label": "失败原因", "colspan": 4, "cells": ["清朝封建专制制度腐败，无法战胜先进的资本主义制度。"]}]}]}, {"id": "topic2", "title": "专题复习二：中国人民救亡图存的探索", "pageRef": "P44", "desc": "梳理地主阶级洋务派、资产阶级维新派/革命派/激进派以及农民阶级（太平天国、义和团）的探索历程。", "notes": ["校对修正：戊戌变法背景“刮分中国”→“瓜分中国”。", "校对修正：洋务运动军事工业“江南机器制作总局”→“江南机器制造总局”。", "校对修正：新文化运动代表人物补充“鲁迅、胡适”之间的顿号；辛亥革命成果补充标点与说明。"], "blocks": [{"type": "table", "heading": "一、知识整理 · 1. 地主阶级洋务派、资产阶级维新派、革命派、激进派的探索", "headers": ["事件", "洋务运动", "戊戌变法", "辛亥革命", "新文化运动"], "rows": [{"label": "背景", "cells": ["内忧（太平天国运动）\n外患（第二次鸦片战争）", "列强掀起瓜分中国狂潮，民族危机空前严重；学习西方技术不足以救国，必须学习西方制度。", "民族危机日益加重，国内革命情绪高涨；民主革命思想广泛传播。", "辛亥革命的失败和民国初期的政治混乱，使先进知识分子认识到，必须进行一场思想文化领域的革新运动。"]}, {"label": "时间", "cells": ["19 世纪 60—90 年代", "1898 年", "1911 年", "1915 年"]}, {"label": "领导阶级", "cells": ["地主阶级洋务派", "资产阶级维新派", "资产阶级革命派", "资产阶级激进派（先进知识分子）"]}, {"label": "代表人物", "cells": ["奕䜣、曾国藩、李鸿章、左宗棠、张之洞", "康有为、梁启超、严复、谭嗣同", "孙中山等", "陈独秀、李大钊、鲁迅、胡适、蔡元培"]}, {"label": "主张", "cells": ["主张学习西方的先进技术，维护清朝统治", "主张学习西方政治制度，通过变法，变君主制为君主立宪制，发展资本主义", "主张学习西方政治制度，通过暴力革命推翻君主专制政体，建立资产阶级共和国", "主张提倡民主，反对专制。提倡科学，反对愚昧。"]}, {"label": "口号", "cells": ["自强、求富", "变法图强", "三民主义（民主共和）", "民主、科学"]}, {"label": "内容 / 历程", "cells": ["①以自强为口号创办近代军事工业（江南机器制造总局、福州船政局）。\n②以求富为口号创办近代民用企业（轮船招商局、开平煤矿、汉阳铁厂、湖北织布局）。\n③发展近代教育：兴办新式学校，设立翻译馆，派遣留学生出国深造。\n④筹建新式海陆军。", "①序幕：1895 年公车上书；\n②发展：组织学会、创办报刊，宣传维新思想。\n③高潮：百日维新——1898 年光绪帝颁布“明定国是”诏书，变法开始。\n④失败：慈禧太后发动戊戌政变。", "①革命准备：\n  a. 革命思想的传播——章炳麟、邹容、陈天华\n  b. 革命力量的汇聚——1894 年成立兴中会；1905 年组建中国同盟会\n  c. 革命志士的奋斗——萍浏醴起义、安庆起义、黄花岗起义（72 烈士）\n②革命首义——1911.10.10 武昌起义\n③革命成果——1912.1.1 创建中华民国；1912.2.12 宣统帝退位（标志着推翻了清朝统治，结束了封建帝制）；1912.3 颁布《中华民国临时约法》。\n④革命结果——袁世凯窃取革命果实。", "①开始标志：1915 年，陈独秀在上海创办《青年杂志》。\n②抨击旧道德和旧文化：李大钊发表《孔子与宪法》；鲁迅的白话小说《狂人日记》揭露了封建礼教。\n③提倡民主科学，反对专制愚昧：“德先生”“赛先生”。\n④进行文学革命：胡适发表《文学改良刍议》，陈独秀发表《文学革命论》，推倒旧文学，建设新文学，主张以白话文作为新文学的语言。"]}, {"label": "历史意义", "cells": ["洋务运动是我国早期现代化的初步探索；中国近代军事工业、民用工业、交通运输业等有了一定程度的发展，在客观上促进了中国民族资本主义的产生。", "使更多仁人志士关心国家命运，促进了思想启蒙和民族意识的觉醒，对近代教育和报刊事业的发展也产生长远影响。", "辛亥革命推翻了清王朝的统治，宣告了中国两千多年君主专制制度的终结；它拉开了中国完全意义上的近代民族民主革命的序幕；极大推动了中华民族的思想解放，打开了中国进步潮流的闸门。", "新文化运动动摇了封建道德礼教的统治地位，掀起了一股思想解放的潮流，使中国人民接受了一次民主与科学的洗礼，对随后爆发的五四运动起到了思想宣传和铺垫的作用。"]}, {"label": "局限性", "cells": ["只学习西方的技术，不改变落后的封建制度。洋务运动求富求强的目标没有实现。", "由于以慈禧太后为首的顽固派势力强大，维新派力量弱小、缺乏必要的政治经验，变法失败。", "辛亥革命没有解决近代中国社会的主要矛盾；没有完成民族独立、人民解放的历史任务；中国半殖民地半封建的社会性质没有改变。", "（原卷此处留白）"]}, {"label": "性质", "cells": ["一场失败的封建统治阶级的自救运动", "既是一场资产阶级改良运动，又是中国近代第一次思想解放运动。", "资产阶级民主革命", "空前的一场思想解放运动"]}]}, {"type": "table", "heading": "2. 农民阶级的探索", "headers": ["异同", "对比项", "太平天国运动", "义和团运动"], "rows": [{"group": "异", "label": "背景", "cells": ["鸦片战争的失败加深清政府的统治危机，导致阶级矛盾激化", "19 世纪末，帝国主义侵略加剧，外国传教士活动猖獗，民族矛盾激化"]}, {"group": "异", "label": "矛头", "cells": ["清政府", "帝国主义"]}, {"group": "异", "label": "性质", "cells": ["反封建反侵略运动", "反帝爱国运动"]}, {"group": "异", "label": "对西方的态度", "cells": ["向西方学习，发展资本主义（《资政新篇》）", "盲目排外（“扶清灭洋”）"]}, {"group": "同", "label": "共同点", "colspan": 2, "cells": ["①都是以农民为主体，以武装斗争的方式进行的农民革命运动；\n②都由于农民阶级的局限性，在中外反动势力的联合镇压下失败；\n③都沉重打击了外国侵略势力。"]}]}, {"type": "list", "heading": "补充", "items": ["1. 宣传维新思想的报刊：《时务报》《国闻报》。", "2. 宣传民主革命思想的著作及作者：章炳麟《驳康有为论革命书》、邹容《革命军》、陈天华《猛回头》《警世钟》。同盟会的机关报：《民报》。", "3. 同盟会的政治纲领：驱除鞑虏，恢复中华，创立民国，平均地权。", "4. 孙中山领导资产阶级革命的指导思想：三民主义，即民族主义、民权主义、民生主义。"]}]}, {"id": "topic3", "title": "专题复习三：国共关系与党史", "pageRef": "P48", "desc": "涵盖党的重要会议、第一次国共合作、国共十年内战、红军长征与遵义会议，以及国共关系演变示意图。", "notes": ["校对修正：中华苏维埃“中华苏维共和国”补全为“中华苏维埃共和国”。", "校对修正：“政权是由枪杆子中取得”补为“政权是由枪杆子中取得的”。", "校对修正：原卷中共三大标注“（不背）”，保留以便了解；长征“反围剿”规范引号为反“围剿”。"], "blocks": [{"type": "table", "heading": "一、中国共产党重要会议", "headers": ["会议名称", "中共一大", "中共二大", "中共三大", "中共七大"], "rows": [{"label": "时间", "cells": ["1921 年 7 月", "1922 年 7 月", "1923 年", "1945 年 4 月"]}, {"label": "地点", "cells": ["上海——浙江嘉兴红船", "上海", "广东", "延安"]}, {"label": "主要内容", "cells": ["推翻资产阶级政权，建立无产阶级专政，实现共产主义。\n中心任务：领导和组织工人运动（京汉铁路工人大罢工）。\n中央局书记：陈独秀。", "最高奋斗目标：实现共产主义。\n最低纲领：打倒军阀，推翻帝国主义的压迫，将中国统一为真正的民主共和国。", "正式决定同孙中山领导的国民党合作，建立革命统一战线，共产党以个人身份加入国民党。（不背）", "①制定党的政治路线：放手发动群众，壮大人民力量，在中国共产党的领导下，打败日本侵略者，解放全国人民，建立一个新民主主义的中国。\n②毛泽东当选为中共中央主席。\n③确立毛泽东思想为中国共产党的指导思想并写入党章。（灯塔指引）"]}, {"label": "意义", "cells": ["①这是中国历史上开天辟地的大事变；\n②中国革命的面貌就焕然一新了；\n③形成了伟大的建党精神。", "这是中国共产党第一次提出了明确的反帝反封建的民主革命纲领。", "（原卷此处留白）", "①中共七大为争取抗战的最后胜利准备了条件；\n②为中国共产党和中国人民指明了战后的奋斗方向。"]}]}, {"type": "table", "heading": "二、第一次国共合作（1924—1927）", "headers": ["环节", "核心内容"], "rows": [{"label": "开始标志", "cells": ["国民党一大召开（1924 年）\n国共合作的政治基础：新三民主义；方式：联俄、联共、扶助农工三大政策。\n意义：标志着国共两党合作的正式建立；国民革命开始。"]}, {"label": "成果", "cells": ["①创建黄埔军校（孙中山：总理；廖仲恺：党代表；蒋介石：校长；周恩来：政治部主任）。作用：培养出大批军事、政治人才，为国民革命军的建立和北伐战争作准备。\n②北伐战争（1926 年—1928 年）：\n  目的：推翻吴佩孚、孙传芳、张作霖等北洋军阀的统治，统一全国。\n  初期主战场：湖南、湖北；先锋：叶挺的第四军独立团，赢得了“铁军”的称号。\n  成果：从珠江流域打到长江流域，基本推翻了北洋军阀的统治。\n  胜利原因：①国共两党合作，建立革命统一战线（根本原因）；②北伐将士浴血奋战；③工农群众大力支援。"]}, {"label": "失败", "cells": ["标志：国民党内反动集团叛变革命（蒋介石在上海发动四一二反革命政变，汪精卫在武汉发动七一五反革命政变）。\n原因：高涨的工农革命运动触动了大地主大资产阶级的根本利益。"]}, {"label": "1927.4", "cells": ["蒋介石建立南京国民政府。性质：代表大地主大资产阶级的利益。"]}, {"label": "1928.12", "cells": ["张学良东北易帜，标志着南京国民政府在形式上统一了全国。"]}]}, {"type": "table", "heading": "三、国共十年内战（1927—1937）", "headers": ["事件", "内容", "意义"], "rows": [{"label": "南昌起义", "cells": ["1927 年 8 月 1 日，周恩来、贺龙、叶挺、朱德、刘伯承等人领导。", "①打响了武装反抗国民党反动派的第一枪；\n②标志着中国共产党独立领导革命战争、创建人民军队和武装夺取政权的开端。"]}, {"label": "八七会议", "colspan": 2, "cells": ["1927 年 8 月 7 日在汉口召开。内容：①通过了土地革命和武装起义的总方针；②决定在秋收时节组织农民发动武装起义；③在会上毛泽东提出了“政权是由枪杆子中取得的”著名论断。"]}, {"label": "秋收起义", "colspan": 2, "cells": ["1927 年 9 月，毛泽东在湘赣边界发动秋收起义，打出“工农革命军”的旗帜，后期受挫，放弃攻打中心城市，改向敌人统治力量薄弱的山区进军。"]}, {"label": "三湾改编", "colspan": 2, "cells": ["从组织上确立了党对军队的绝对领导。"]}, {"label": "井冈山革命根据地", "cells": ["1927 年 10 月毛泽东率领起义部队到达井冈山地区，创建中国第一个农村革命根据地。", "意义：拉开了中国革命从城市转入农村、建立根据地的序幕。"]}, {"label": "井冈山会师", "colspan": 2, "cells": ["1928 年 4 月，朱德、陈毅率领的部队与毛泽东率领的工农革命军在井冈山会师，随后合编为中国工农红军第四军。"]}, {"label": "工农武装割据局面", "colspan": 2, "cells": ["进行武装斗争（游击战争）；开展土地革命（打土豪分田地）；根据地建设（建立工农民主政权）。最大的农村革命根据地：中央革命根据地。\n毛泽东总结工农武装割据的实践经验，形成了农村包围城市，武装夺取政权的井冈山道路。"]}, {"label": "古田会议", "cells": ["1929 年 12 月确立了思想建党、政治建军的原则，强调红军必须绝对服从党的领导。", "对军队的生存发展起到了决定性作用。"]}, {"label": "中华苏维埃", "colspan": 2, "cells": ["1931 年冬，中华苏维埃共和国临时中央政府成立，定都瑞金，毛泽东当选临时中央政府主席。"]}]}, {"type": "table", "heading": "四、中国工农红军长征（1934 年 10 月—1936 年 10 月）· 性质：战略转移", "headers": ["维度", "核心内容"], "rows": [{"label": "原因", "cells": ["直接原因：红军第五次反“围剿”失败。\n根本原因：博古、李德在军事指挥上犯了“左”的错误。"]}, {"label": "路线", "cells": ["中央革命根据地（1934.10）—冲破四道封锁线—渡过湘江—强渡乌江—遵义会议（1935.1）—四渡赤水（打乱了敌人的“追剿”计划）—巧渡金沙江（跳出敌人的包围圈）—强渡大渡河，飞夺泸定桥—翻雪山、过草地—突破腊子口—陕北吴起镇会师（1935.10）—甘肃会宁和将台堡红军三大主力会师（1936.10）。"]}, {"label": "遵义会议（1935 年）", "cells": ["内容：纠正博古等人在军事上和组织上“左”的错误；肯定了毛泽东的正确军事主张。\n意义：①开始确立以毛泽东为主要代表的马克思主义正确路线在中共中央的领导地位；②开始形成以毛泽东同志为核心的党的第一代中央领导集体；③挽救了党、挽救了红军、挽救了中国革命，是中国共产党历史上一个生死攸关的转折点。"]}, {"label": "意义", "cells": ["①粉碎了国民党反动派消灭红军的企图；②保存了党和红军的基干力量，使中国革命转危为安；③播下了革命种子，铸就了长征精神，打开了中国革命的新局面。"]}, {"label": "长征精神", "cells": ["不畏强敌，不怕牺牲，坚韧不拔，英勇顽强，无坚不摧，一往无前。"]}]}, {"type": "kmt_ccp_diagram", "heading": "五、国共关系演变示意图（结论：国共两党和则两利，分则两伤。）"}]}, {"id": "topic4", "title": "专题复习四：抗日战争、解放战争", "pageRef": "P51", "desc": "梳理局部抗战到全民族抗战（正面/敌后战场），以及重庆谈判、内战爆发、土地改革、三大战役与渡江战役。", "notes": ["校对修正：九一八事变抗日人物“张尚志”→“赵尚志”。", "校对修正：台儿庄战役“役共歼敌 1 万余人”→“共歼敌 1 万余人”。", "校对修正：孟良崮战役“山东孟良岗”→“山东孟良崮”。", "补充说明：平型关大捷由八路军第 115 师参战，系配合作战（属太原会战组成部分），按原专题表保留并加以标注。"], "blocks": [{"type": "table", "heading": "1. 抗日战争 · （一）局部抗战", "headers": ["知识点", "维度", "内容"], "rows": [{"group": "★知识点1：九一八事变（P96）", "label": "经过", "cells": ["1931 年 9 月 18 日，日本制造柳条湖事件，国民党政府采取不抵抗政策，东北三省沦陷。"]}, {"group": "★知识点1：九一八事变（P96）", "label": "意义", "cells": ["九一八事变成为中国人民抗日战争的起点，揭开了世界反法西斯战争的序幕。"]}, {"group": "★知识点1：九一八事变（P96）", "label": "人物", "cells": ["杨靖宇、赵尚志、赵一曼"]}, {"group": "★知识点1：九一八事变（P96）", "label": "华北危急", "cells": ["①喜峰口战斗，第 29 军手持大刀，杀伤大量日军；②察哈尔抗战：冯玉祥、吉鸿昌等人抗战。"]}, {"group": "★知识点2：一二·九运动（1935年12月9日，P98）", "label": "口号", "cells": ["“打倒日本帝国主义”“反对华北自治”“停止内战，一致抗日”等"]}, {"group": "★知识点2：一二·九运动（1935年12月9日，P98）", "label": "性质", "cells": ["爱国救亡运动"]}, {"group": "★知识点2：一二·九运动（1935年12月9日，P98）", "label": "意义", "cells": ["极大地促进了中华民族的觉醒，推动了全国抗日救亡运动新高潮的到来。"]}, {"group": "★知识点3：西安事变（1936年12月12日，又称“双十二事变”，P99）", "label": "背景", "cells": ["中日民族矛盾上升为主要矛盾，民族危机加深。（根本原因）"]}, {"group": "★知识点3：西安事变（1936年12月12日，又称“双十二事变”，P99）", "label": "经过", "cells": ["张学良、杨虎城在西安扣押蒋介石，要求停止内战，联共抗日（目的：逼蒋抗日）；中国共产党从全民族利益出发，派周恩来到西安参加谈判，西安事变和平解决。"]}, {"group": "★知识点3：西安事变（1936年12月12日，又称“双十二事变”，P99）", "label": "意义", "cells": ["①西安事变的和平解决，揭开了国共两党由内战到联合抗日的序幕，成为扭转时局的关键。②十年内战基本结束，抗日民族统一战线初步形成。"]}]}, {"type": "table", "heading": "（二）全民族抗战 · ★知识点 4 & 5", "headers": ["知识点", "维度", "内容"], "rows": [{"group": "★知识点4：七七事变 / 卢沟桥事变（P101）", "label": "经过", "cells": ["1937 年 7 月 7 日，北平南郊日军以士兵失踪为借口，要求进入宛平城搜查，遭中方拒绝，双方开战，赵登禹、佟麟阁牺牲，7 月底，北平、天津失陷。"]}, {"group": "★知识点4：七七事变 / 卢沟桥事变（P101）", "label": "影响", "cells": ["标志着日本全面侵华开始和中国全民族抗战开始。"]}, {"group": "★知识点5：第二次国共合作（P102）", "label": "标志", "cells": ["1937 年 9 月，国共合作宣言的发表。"]}, {"group": "★知识点5：第二次国共合作（P102）", "label": "意义", "cells": ["以国共合作为主体的抗日民族统一战线正式建立，国共团结御侮、全民族抗战的局面开始形成。"]}, {"group": "★知识点5：第二次国共合作（P102）", "label": "形成过程", "cells": ["①1935 年瓦窑堡会议，提出建立抗日民族统一战线；\n②1936 年西安事变和平解决，抗日民族统一战线初步形成；\n③1937 年七七事变国共两党表明抗日立场，加快抗日民族统一战线的步伐；\n④1937 年国共合作宣言的发表，抗日民族统一战线正式建立。"]}, {"group": "★知识点5：第二次国共合作（P102）", "label": "军队改编", "cells": ["中国工农红军主力→八路军（朱德总指挥，彭德怀副总指挥）；南方八省游击队→新四军（叶挺任军长）。"]}]}, {"type": "table", "heading": "★知识点 6：正面战场的抗战（P106）", "headers": ["对比项", "平型关大捷*", "台儿庄战役", "武汉会战", "第三次长沙会战", "豫湘桂战役", "淞沪会战"], "rows": [{"label": "时间", "cells": ["1937 年 9 月", "1938 年 3 月", "1938 年 6—10 月", "1941 年 12 月", "1944 年初", "1937 年 8—11 月"]}, {"label": "结果", "cells": ["八路军在师长林彪率领下取得胜利（注：属太原会战组成部分）", "李宗仁指挥，共歼敌 1 万余人", "万家岭战役，击毙日军 3000 余人", "胜利", "国民党军队一溃千里", "①姚子青率全营守卫宝山，全营官兵壮烈牺牲。\n②谢晋元率部坚守四行仓库阵地，后奉命撤出。\n③中国空军首次参战，初战告捷。"]}, {"label": "影响", "cells": ["全民族抗战爆发后中国军队主动对日作战取得的第一个重大胜利，粉碎了日军“不可战胜”的神话。", "抗战以来中国正面战场取得的最大的一场胜仗。", "日本企图迅速灭亡中国的既定战略彻底破灭；抗日战争进入战略相持阶段。", "在国内外产生了积极影响。", "国民党消极抗日、积极反共，引起人民强烈不满。", "打破了日本 3 个月灭亡中国的迷梦，激发了全国人民的斗志。"]}]}, {"type": "list", "heading": "★知识点 7：敌后战场——中国人民抗日战争后期的主战场（P108）", "items": ["①建立抗日根据地，延安成为敌后战场的战略总后方和指挥中枢。", "②开展人民游击战争，先后取得神头岭、响堂铺、黄土岭（击毙日军中将阿部规秀）等伏击战的胜利。", "③1940 年，彭德怀指挥发动“百团大战”，破坏敌人交通线，摧毁据点。百团大战——抗战以来中国军队主动出击日军的最大规模战役。影响：有力打击了日军侵略气焰，提高了共产党和八路军的威望，振奋了全国军民争取抗战胜利的信心。", "④进行反“扫荡”作战：左权将军牺牲——八路军在抗日战争中牺牲的最高级别将领。创造了麻雀战、地道战、地雷战、破袭战、水上游击战等战法。", "【如何看待正面战场与敌后战场的关系？】两个战场相互配合，协同作战；相持阶段后敌后战场逐步成为抗日的主战场；中国共产党是全民族抗战的中流砥柱。"]}, {"type": "table", "heading": "2. 解放战争 · ★知识点 1—3", "headers": ["知识点", "维度", "内容"], "rows": [{"group": "★知识点1：重庆谈判（P120）", "label": "目的", "cells": ["①国民党：为发动内战争取时间，把不愿和平的罪名强加到中国共产党身上；\n②共产党：尽一切可能争取和平，揭露蒋介石假和平、真内战的阴谋。"]}, {"group": "★知识点1：重庆谈判（P120）", "label": "经过", "cells": ["1945 年 10 月 10 日，双方签署“双十协定”；召开政治协商会议，讨论和平建国方案，为中国实现民主统一、和平建国带来了一线曙光。"]}, {"group": "★知识点2：内战爆发（P121）", "label": "爆发标志", "cells": ["1946 年 6 月，蒋介石公然违背“双十协定”，撕毁政协决议，全力围攻中原解放区，全面内战爆发。"]}, {"group": "★知识点2：内战爆发（P121）", "label": "粉碎全面进攻", "cells": ["理论：毛泽东提出了“一切反动派都是纸老虎”的著名论断。\n成果：解放区军民经过半年多的自卫反击战，粉碎了国民党军的全面进攻。"]}, {"group": "★知识点2：内战爆发（P121）", "label": "粉碎重点进攻", "cells": ["背景：1947 年 3 月，国民党发动了对陕北解放区与山东解放区的重点进攻。\n①转战陕北：毛泽东、周恩来等主动撤出延安，转战陕北。\n②青化砭、沙家店战役：彭德怀率领的西北野战军先后取得青化砭、沙家店等战役的胜利，粉碎了国民党军队对陕北的重点进攻。\n③孟良崮战役：华东野战军在山东孟良崮消灭国民党王牌主力整编第七十四师，打退了敌人对山东解放区的重点进攻。"]}, {"group": "★知识点3：解放区的土地改革（P126）", "label": "原因", "cells": ["①中国土地制度极不合理，土地占有不均衡；②为充分调动农民参加革命的积极性，赢得解放战争的需要。"]}, {"group": "★知识点3：解放区的土地改革（P126）", "label": "政策 / 文件", "cells": ["实行耕者有其田的土地政策；《中国土地法大纲》。"]}, {"group": "★知识点3：解放区的土地改革（P126）", "label": "作用", "cells": ["①使农村的阶级关系和土地占有状况发生了根本性变化，激发了农民革命和生产的积极性；②翻身农民踊跃参军参战，为人民解放战争的胜利提供了重要的人力、物力保障。"]}]}, {"type": "table", "heading": "★知识点 4：新民主主义革命时期，中共土地政策的演变（启示：因时而变，与时俱进）", "headers": ["时期", "土地政策内容"], "rows": [{"label": "土地革命时期（1927—1937）", "cells": ["打土豪，分田地，进行土地革命"]}, {"label": "抗日战争时期（1937—1945）", "cells": ["实行地主减租减息，农民交租交息的土地政策"]}, {"label": "解放战争时期（1946—1949）", "cells": ["没收地主土地，废除封建剥削的土地制度，实行耕者有其田的土地政策"]}]}, {"type": "table", "heading": "★知识点 5：战略决战（1948 年 9 月—1949 年 1 月，P129）", "headers": ["决战", "辽沈战役", "淮海战役", "平津战役"], "rows": [{"label": "序幕", "colspan": 3, "cells": ["1947 年夏，刘伯承、邓小平率领晋冀鲁豫解放军主力，千里挺进大别山，揭开了人民解放军战略进攻的序幕。"]}, {"label": "时间", "cells": ["1948 年 9 月—11 月", "1948 年 11 月—1949 年 1 月", "1948 年 11 月—1949 年 1 月"]}, {"label": "指挥者", "cells": ["林彪、罗荣桓", "刘伯承、陈毅、邓小平等", "林彪、罗荣桓、聂荣臻"]}, {"label": "结果", "cells": ["解放东北全境", "解放长江中下游以北的地区", "华北全境基本解放"]}, {"label": "意义", "colspan": 3, "cells": ["国民党军队的主力基本被消灭，大大加速了人民解放战争在全国的胜利。"]}]}, {"type": "table", "heading": "★知识点 6：渡江战役（1949 年 4 月）", "headers": ["维度", "内容"], "rows": [{"label": "经过", "cells": ["人民解放军百万雄师兵分三路，横渡长江，占领南京。"]}, {"label": "结果", "cells": ["宣告了国民党反动统治的覆灭。"]}]}]}];
+
+function escT(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+function renderKmtCcpSvg(){
+  return `
+  <div class="t-diagram">
+    <svg viewBox="0 0 920 226" width="100%" style="min-width:660px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="hrArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="#6b6055"/>
+        </marker>
+      </defs>
+      <g font-size="13" font-weight="600" text-anchor="middle" fill="#2b2520">
+        <text x="155" y="20">基本推翻北洋军阀统治</text>
+        <text x="380" y="16">国共十年内战</text><text x="380" y="33">日本趁机侵华</text>
+        <text x="605" y="16">建立抗日民族统一战线</text><text x="605" y="33">抗战胜利</text>
+        <text x="800" y="15">内战爆发，台湾与祖国</text><text x="800" y="32">大陆相分离，至今未统一</text>
+      </g>
+      <g font-size="13" font-weight="700" text-anchor="middle">
+        <rect x="65" y="46" width="180" height="26" rx="5" fill="#e7f3ec" stroke="#2e7d4f" stroke-width="1.2"/>
+        <text x="155" y="64" fill="#1e5c38">第一次国共合作</text>
+        <rect x="260" y="46" width="240" height="26" rx="5" fill="#f9eae7" stroke="#9c2b21" stroke-width="1.2"/>
+        <text x="380" y="64" fill="#7a1f18">第一次国共对立</text>
+        <rect x="515" y="46" width="180" height="26" rx="5" fill="#e7f3ec" stroke="#2e7d4f" stroke-width="1.2"/>
+        <text x="605" y="64" fill="#1e5c38">第二次国共合作</text>
+        <rect x="710" y="46" width="180" height="26" rx="5" fill="#f9eae7" stroke="#9c2b21" stroke-width="1.2"/>
+        <text x="800" y="64" fill="#7a1f18">第二次国共对立</text>
+      </g>
+      <g font-size="11.5" text-anchor="middle" fill="#6b6055">
+        <text x="65" y="96">国民党一大</text><text x="65" y="111">召开</text>
+        <text x="255" y="96">四一二、七一五</text><text x="255" y="111">南京国民政府</text>
+        <text x="510" y="96">国共合作宣言</text><text x="510" y="111">发表</text>
+        <text x="705" y="96">国民党进攻中原</text><text x="705" y="111">解放区</text>
+      </g>
+      <line x1="25" y1="136" x2="895" y2="136" stroke="#6b6055" stroke-width="2" marker-end="url(#hrArr)"/>
+      <line x1="65" y1="120" x2="65" y2="144" stroke="#b98a2f" stroke-width="2.5"/>
+      <line x1="255" y1="120" x2="255" y2="144" stroke="#b98a2f" stroke-width="2.5"/>
+      <line x1="510" y1="120" x2="510" y2="144" stroke="#b98a2f" stroke-width="2.5"/>
+      <line x1="705" y1="120" x2="705" y2="144" stroke="#b98a2f" stroke-width="2.5"/>
+      <g font-size="13.5" font-weight="700" text-anchor="middle" fill="#8f671c">
+        <text x="65" y="164">1924</text><text x="255" y="164">1927</text><text x="510" y="164">1937</text><text x="705" y="164">1946</text><text x="875" y="164">至今</text>
+      </g>
+      <g font-size="12.5" font-weight="600" text-anchor="middle" fill="#3a2f26">
+        <text x="160" y="190">反帝反封建的共同任务</text>
+        <text x="608" y="190">中日民族矛盾上升为主要矛盾</text>
+      </g>
+    </svg>
+    <div class="t-diagram-cap">结论：国共两党和则两利，分则两伤。</div>
+  </div>`;
+}
+
+(function mountTopics(){
+  const mainEl = $('#content');
+  const tocEl = $('#toc');
+  if(!mainEl || !tocEl) return;
+
+  const div = document.createElement('div');
+  div.className = 'toc-divider';
+  div.textContent = '★ 期末专题复习（4大专题）';
+  tocEl.appendChild(div);
+
+  const badgeLabels = ['专一','专二','专三','专四'];
+  TOPICS_DATA.forEach((t, idx) => {
+    const a = document.createElement('a');
+    a.href = '#' + t.id;
+    a.dataset.ch = t.id;
+    a.innerHTML = `<span class="num">${badgeLabels[idx]}</span><span>${escT(t.title.replace(/^专题复习[一二三四]：/, ''))}</span>`;
+    a.addEventListener('click', () => {
+      const sec = document.getElementById(t.id);
+      if(sec){ sec.classList.add('open'); sec.classList.remove('collapsed'); }
+    });
+    tocEl.appendChild(a);
+
+    const sec = document.createElement('section');
+    sec.className = 'chapter topic-chapter open';
+    sec.id = t.id;
+
+    const blocksHtml = t.blocks.map(b => {
+      let body = `<div class="topic-blk-title">${escT(b.heading)}</div>`;
+      if(b.type === 'kmt_ccp_diagram'){
+        body += renderKmtCcpSvg();
+      }else if(b.type === 'list'){
+        body += `<ul class="t-list">` + b.items.map(it =>
+          `<li class="t-maskable" onclick="if(this.classList.contains('t-masked'))this.classList.remove('t-masked')"><span class="t-val">${escT(it)}</span></li>`
+        ).join('') + `</ul>`;
+      }else if(b.type === 'table'){
+        const hasGroup = b.rows.some(r => r.group);
+        const gCounts = {};
+        if(hasGroup) b.rows.forEach(r => { gCounts[r.group] = (gCounts[r.group]||0)+1; });
+        const seen = {};
+        body += `<div class="t-scroll"><table class="t-table"><thead><tr>` +
+          b.headers.map(h => `<th>${escT(h)}</th>`).join('') +
+          `</tr></thead><tbody>`;
+        b.rows.forEach(r => {
+          body += '<tr>';
+          if(hasGroup && !seen[r.group]){
+            seen[r.group] = true;
+            body += `<td class="t-group" rowspan="${gCounts[r.group]}">${escT(r.group)}</td>`;
+          }
+          body += `<td class="t-label">${escT(r.label)}</td>`;
+          const cs = r.colspan ? ` colspan="${r.colspan}"` : '';
+          r.cells.forEach(c => {
+            body += `<td${cs} class="t-maskable" onclick="if(this.classList.contains('t-masked'))this.classList.remove('t-masked')"><span class="t-val">${escT(c)}</span></td>`;
+          });
+          body += '</tr>';
+        });
+        body += '</tbody></table></div>';
+      }
+      return body;
+    }).join('');
+
+    const notesHtml = (t.notes && t.notes.length)
+      ? `<div class="topic-notes"><b>💡 校对核实说明：</b><ul>${t.notes.map(n => `<li>${escT(n)}</li>`).join('')}</ul></div>`
+      : '';
+
+    sec.innerHTML = `
+      <div class="chapter-head">
+        <div class="ch-badge">${badgeLabels[idx]}</div>
+        <div class="ch-title">
+          <h2>${escT(t.title)}</h2>
+          <p>${escT(t.desc)}</p>
+        </div>
+        <div class="ch-meta">
+          <span class="tag topic-tag" data-orig="原稿 ${escT(t.pageRef)}">原稿 ${escT(t.pageRef)}</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+      <div class="chapter-body">${notesHtml}${blocksHtml}</div>
+    `;
+    sec.querySelector('.chapter-head').addEventListener('click', () => {
+      sec.classList.toggle('open');
+      sec.classList.toggle('collapsed');
+    });
+    mainEl.appendChild(sec);
+  });
+
+  // Link global hideAll button to blur/unblur thematic table cells & list items
+  const hideBtn = $('#hideAll');
+  if(hideBtn){
+    hideBtn.addEventListener('click', () => {
+      const on = hideBtn.classList.contains('active');
+      $$('.topic-chapter .t-maskable').forEach(el => el.classList.toggle('t-masked', on));
+    });
+  }
+
+  // Link search & keyOnly filter to topic chapters
+  const origFilter = window.filterView;
+  if(typeof origFilter === 'function'){
+    window.filterView = function(){
+      origFilter();
+      const kw = $('#search').value.trim();
+      const keyOnly = $('#keyFilter').classList.contains('active');
+      $$('.topic-chapter').forEach(sec => {
+        const hit = !kw || sec.textContent.includes(kw);
+        sec.style.display = (!keyOnly && hit) ? '' : (keyOnly && !kw ? '' : (hit ? '' : 'none'));
+        if(kw && hit){ sec.classList.add('open'); sec.classList.remove('collapsed'); }
+        // Highlight matches inside .t-val
+        sec.querySelectorAll('.t-val').forEach(el => {
+          if(!el.dataset.orig) el.dataset.orig = el.innerHTML;
+          el.innerHTML = el.dataset.orig;
+          if(kw) highlightText(el, kw);
+        });
+        const tag = sec.querySelector('.topic-tag');
+        if(tag && tag.dataset.orig) tag.textContent = tag.dataset.orig;
+      });
+    };
+  }
+})();
+
 </script>
 </body>
 </html>
